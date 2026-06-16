@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTC Counseling Scripts</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f4f1eb; --surface:#fff; --surface2:#eeebe3;
+  --accent:#1e4d7a; --accent-light:#e8f0f8;
+  --muted:#6b6460; --border:#ddd8ce; --text:#1a1a1a; --gold:#c47f2a;
+  --line-border:#f0ece3; --nav-hover:#f0ece3;
+  --shadow:0 2px 10px rgba(0,0,0,.07);
+}
+body.dark {
+  --bg:#16181e; --surface:#1f2230; --surface2:#262a38;
+  --accent:#4a8ec2; --accent-light:#1e2d3d;
+  --muted:#8a8fa8; --border:#2e3245; --text:#e4e6f0; --gold:#e0a84a;
+  --line-border:#272a38; --nav-hover:#262a38;
+  --shadow:0 2px 10px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+
+/* HEADER */
+header{background:var(--accent);color:white;padding:18px 28px 14px;
+  position:sticky;top:0;z-index:200;box-shadow:0 3px 14px rgba(30,77,122,.3)}
+header h1{font-family:'DM Serif Display',serif;font-size:1.4rem}
+header p{font-size:.78rem;opacity:.6;margin-top:1px}
+.hbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.hbtn{padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.15);color:white;font-family:'DM Sans',sans-serif;
+  font-size:.8rem;font-weight:500;cursor:pointer;white-space:nowrap}
+.hbtn.on{background:rgba(255,255,200,.25);border-color:rgba(255,255,200,.5)}
+.search-wrap{margin-top:10px;position:relative;display:inline-block}
+.search-wrap input{padding:7px 12px 7px 30px;border-radius:8px;border:none;
+  background:rgba(255,255,255,.15);color:white;font-family:'DM Sans',sans-serif;
+  font-size:.85rem;width:280px;outline:none}
+.search-wrap input::placeholder{color:rgba(255,255,255,.45)}
+.si{position:absolute;left:9px;top:50%;transform:translateY(-50%);opacity:.45;font-size:.8rem}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 95px)}
+
+/* NAV */
+nav{width:200px;flex-shrink:0;background:var(--surface);
+  border-right:1px solid var(--border);padding:14px 0;
+  position:sticky;top:95px;height:calc(100vh - 95px);overflow-y:auto}
+nav .nl{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);padding:0 13px 8px}
+nav button{display:block;width:100%;text-align:left;padding:8px 13px;
+  border:none;background:none;font-family:'DM Sans',sans-serif;font-size:.82rem;
+  color:var(--muted);cursor:pointer;border-left:3px solid transparent;
+  transition:all .12s;line-height:1.3}
+nav button:hover{background:var(--nav-hover);color:var(--text)}
+nav button.active{background:var(--accent-light);color:var(--accent);
+  border-left-color:var(--accent);font-weight:600}
+
+/* MAIN */
+main{flex:1;padding:26px 32px;max-width:820px}
+
+/* SECTIONS — only one visible at a time */
+.section{display:none}
+.section.active{display:block;animation:fi .16s ease}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+.sh{margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+.sh h2{font-family:'DM Serif Display',serif;font-size:1.75rem;color:var(--accent);margin-bottom:2px}
+.sh .desc{font-size:.8rem;color:var(--muted)}
+
+/* MED TAGS */
+.meds-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px;align-items:center}
+.ml{font-size:.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.08em;margin-right:3px}
+.med-tag{font-size:.73rem;font-weight:500;padding:3px 9px;border-radius:20px;
+  background:var(--accent-light);color:var(--accent);border:1px solid #b8d0e8}
+.med-tag.hi{background:var(--accent);color:white;border-color:var(--accent)}
+body.dark .med-tag{border-color:#2e4a6a;color:#7ab8e0}
+body.dark .med-tag.hi{background:var(--accent);color:white;border-color:var(--accent)}
+
+/* SCRIPT PANELS — only one visible per section */
+.script-panels{position:relative}
+.script-panel{display:none}
+.script-panel.active{display:block}
+
+/* SCRIPT CARD */
+.script-card{background:var(--surface);border-radius:12px;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  margin-bottom:10px;overflow:hidden}
+.script-label{padding:10px 18px 6px;font-size:.68rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--border)}
+.script-label.bt{border-top:1px solid var(--border)}
+.script-body{padding:4px 18px 14px}
+
+/* LINES */
+.line{padding:7px 0;border-bottom:1px solid var(--line-border);
+  font-size:.875rem;line-height:1.6}
+.line:last-child{border-bottom:none}
+.badge{display:inline-block;font-size:.63rem;font-weight:700;
+  letter-spacing:.09em;text-transform:uppercase;padding:2px 6px;
+  border-radius:4px;margin-right:6px;vertical-align:middle}
+.badge.rph{background:#d0e8ff;color:#1a4d7a}
+.badge.pt{background:#ffd8d8;color:#8a2020}
+body.dark .badge.rph{background:#1a2d45;color:#7ab8e0}
+body.dark .badge.pt{background:#3a1a1a;color:#e07a7a}
+.note{font-size:.77rem;color:var(--muted);font-style:italic;display:block;margin-top:2px}
+
+/* TEACH-BACK */
+.tb-toggle{width:100%;text-align:left;padding:11px 18px;
+  background:#fdf0f0;border:none;border-top:1px solid var(--border);
+  font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;
+  color:#b03030;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tb-toggle .chev{margin-left:auto;font-size:.65rem;opacity:.4;transition:transform .2s}
+.tb-toggle.open .chev{transform:rotate(180deg)}
+.tb-body{display:none;padding:4px 18px 14px;background:var(--surface)}
+.tb-body.open{display:block}
+body.dark .tb-toggle{background:#2a1f2a;color:#c47a7a;border-top-color:var(--border)}
+body.dark .tb-body{background:var(--surface)}
+
+/* XCARDS */
+.xcard{background:var(--surface);border-radius:10px;box-shadow:var(--shadow);
+  border:1px solid var(--border);margin-top:8px;overflow:hidden}
+.xcard-head{padding:10px 16px;font-size:.75rem;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;display:flex;
+  align-items:center;gap:6px;cursor:pointer;user-select:none}
+.xcard-head .chev{margin-left:auto;font-size:.65rem;opacity:.4;transition:transform .2s}
+.xcard.open .xcard-head .chev{transform:rotate(180deg)}
+.xcard-body{display:none;padding:4px 16px 14px}
+.xcard.open .xcard-body{display:block}
+.xcard.referral .xcard-head{background:#fdf0e0;color:#c47f2a}
+.xcard.medlist  .xcard-head{background:#f0ecf8;color:#6b44b8}
+.xcard.nondrug  .xcard-head{background:#e8f0f8;color:#2c5f8a}
+body.dark .xcard.referral .xcard-head{background:#2a2010;color:#e0a84a}
+body.dark .xcard.medlist  .xcard-head{background:#221a30;color:#a07ada}
+body.dark .xcard.nondrug  .xcard-head{background:#1a2535;color:#6aa3c8}
+
+/* LISTS */
+.rl{list-style:none}
+.rl li{padding:6px 0 6px 20px;border-bottom:1px solid var(--border);
+  font-size:.86rem;line-height:1.5;position:relative}
+.rl li:before{content:"⚠";position:absolute;left:0;color:var(--gold)}
+.rl li:last-child{border-bottom:none}
+.nl2{list-style:none}
+.nl2 li{padding:6px 0 6px 18px;border-bottom:1px solid var(--border);
+  font-size:.86rem;line-height:1.5;position:relative}
+.nl2 li:before{content:"✦";position:absolute;left:0;color:var(--accent);font-size:.6rem;top:10px}
+.nl2 li:last-child{border-bottom:none}
+
+/* MED LIST */
+.med-grid{display:flex;flex-direction:column}
+.med-row{display:flex;align-items:baseline;gap:8px;padding:6px 0;
+  border-bottom:1px solid var(--border);font-size:.86rem;line-height:1.5}
+.med-row:last-child{border-bottom:none}
+.med-priority{display:inline-block;font-size:.63rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;
+  border-radius:4px;flex-shrink:0}
+.med-priority.first{background:var(--accent);color:white}
+.med-priority.alt{background:var(--accent-light);color:var(--accent);border:1px solid #b8d0e8}
+body.dark .med-priority.alt{background:#1e2d3d;color:#7ab8e0;border-color:#2e4a6a}
+.med-info{margin-top:6px;padding:8px 10px;border-radius:6px;background:var(--surface2);font-size:.82rem;line-height:1.6;color:var(--text)}
+
+/* EDIT MODE */
+body.edit-mode .line:hover{background:rgba(30,77,122,.06);cursor:pointer;border-radius:4px}
+body.dark.edit-mode .line:hover{background:rgba(74,142,194,.1)}
+.line.editing{background:rgba(30,77,122,.05);border-radius:6px;padding:6px 4px}
+body.dark .line.editing{background:rgba(74,142,194,.08)}
+.edit-toolbar{display:none;flex-direction:column;gap:4px;margin-top:4px}
+.line.editing .edit-toolbar{display:flex}
+.edit-input{width:100%;padding:5px 8px;border-radius:6px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif;
+  font-size:.875rem;margin-top:4px;resize:vertical;min-height:36px}
+.edit-input:focus{outline:none;border-color:var(--accent)}
+.edit-btns{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.etbtn{padding:3px 9px;border-radius:5px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif;
+  font-size:.72rem;font-weight:600;cursor:pointer}
+.etbtn:hover{background:var(--accent-light)}
+.etbtn.save{background:var(--accent);color:white;border-color:var(--accent)}
+.etbtn.danger{color:#b03030;border-color:#e0a0a0}
+.etbtn.add-rph{color:#1a4d7a;border-color:#b8d0e8}
+.etbtn.add-pt{color:#8a2020;border-color:#e0b0b0}
+
+/* SEARCH */
+mark.hm{background:#fff176;border-radius:2px}
+
+/* MOBILE */
+@media(max-width:640px){
+  header{padding:12px 14px 10px}
+  header h1{font-size:1.1rem}
+  .hbtns{gap:5px}
+  .hbtn{font-size:.73rem;padding:5px 8px}
+  .search-wrap{margin-top:8px;width:100%;display:block}
+  .search-wrap input{width:100%;max-width:100%}
+  .layout{flex-direction:column}
+  nav{width:100%;height:auto;position:static;border-right:none;
+    border-bottom:1px solid var(--border);padding:6px 0 0;
+    overflow-x:auto;overflow-y:hidden;display:flex;flex-direction:row;white-space:nowrap}
+  nav .nl{display:none}
+  nav button{display:inline-block;width:auto;padding:7px 13px;
+    border-left:none;border-bottom:3px solid transparent;
+    white-space:nowrap;font-size:.79rem}
+  nav button.active{border-bottom-color:var(--accent);border-left-color:transparent}
+  main{padding:14px 12px;max-width:100%}
+  .sh h2{font-size:1.35rem}
+  .script-body{padding:4px 12px 12px}
+  .script-label{padding:8px 12px 5px}
+  .tb-toggle{padding:10px 12px}
+  .tb-body{padding:4px 12px 12px}
+  .xcard-head{padding:9px 12px}
+  .xcard-body{padding:4px 12px 12px}
+  .line{font-size:.835rem}
+  .med-row{font-size:.83rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>OTC Counseling Scripts</h1>
+  <p>DPC II &mdash; Core script + collapsible reference cards</p>
+  <div class="hbtns">
+    <button class="hbtn" id="scriptToggle" onclick="toggleScript()">📋 Rubric Mode</button>
+    <button class="hbtn" id="editToggle"   onclick="toggleEdit()">✏️ Edit</button>
+    <button class="hbtn" id="darkToggle"   onclick="toggleDark()">🌙 Dark</button>
+  </div>
+  <div class="search-wrap">
+    <span class="si">🔍</span>
+    <input type="text" placeholder="Search scripts..." oninput="doSearch(this.value)">
+  </div>
+</header>
+
+<div class="layout">
+  <nav>
+    <div class="nl">Disease States</div>
+    <button onclick="show('atopic')" id="btn-atopic" class='active'>Atopic &amp; Contact Dermatitis</button>
+<button onclick="show('cold')" id="btn-cold">Common Cold &amp; Allergy</button>
+<button onclick="show('constipation')" id="btn-constipation">Constipation</button>
+<button onclick="show('diarrhea')" id="btn-diarrhea">Diarrhea</button>
+<button onclick="show('fever')" id="btn-fever">Fever</button>
+<button onclick="show('headache')" id="btn-headache">Headache</button>
+<button onclick="show('heartburn')" id="btn-heartburn">Heartburn &amp; Dyspepsia</button>
+<button onclick="show('insomnia')" id="btn-insomnia">Insomnia</button>
+<button onclick="show('msk')" id="btn-msk">Musculoskeletal Pain</button>
+<button onclick="show('tobacco')" id="btn-tobacco">Tobacco Cessation</button>
+  </nav>
+  <main>
+    
+<div class="section active" id="sec-atopic">
+  <div class="sh">
+    <h2>Atopic &amp; Contact Dermatitis</h2>
+    <p class="desc">Eczema flares and allergic contact reactions.</p>
+  </div>
+  <div class="meds-row">
+    <span class="ml">Primary Rec:</span>
+    <span class="med-tag hi">Hydrocortisone 1%</span><span class="med-tag hi">Fragrance-free Moisturizer</span><span class="med-tag ">Colloidal Oatmeal</span><span class="med-tag ">Aluminum Acetate</span>
+  </div>
+
+  <div class="script-panels">
+
+    <div class="script-panel active" id="atopic-s1">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Hi, how can I help you?</div>
+<div class="line"><span class="badge pt">PT</span> I have this really itchy, red rash on my arms — it's been bothering me for a few days.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, before I can provide you with a recommendation I'd like to get some background information about you.</div>
+<div class="line"><span class="badge rph">RPH</span> Can you tell me a bit more about this rash?</div>
+<div class="line"><span class="badge rph">RPH</span> How would you describe it — is the skin more dry and scaly, or does it look like blisters or weeping patches?</div>
+<div class="line"><span class="badge rph">RPH</span> I see, ok — how long have you been having these symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Is the rash spreading at all, or is it staying in one area?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you tried anything that's made your symptoms any better or any worse?</div>
+<div class="line"><span class="badge pt">PT</span> No, I haven't tried anything yet.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, that gives us a fresh slate to start.</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any medications regularly?</div>
+<div class="line"><span class="badge rph">RPH</span> Any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC, vitamins, herbals, supplements — anything like that?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have any allergies to any medications — and what happens when you take it?</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, I'll make sure to document that. Would you mind giving me your birthday?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend a product today — it's called <strong>hydrocortisone 1% cream</strong>. You'll apply a thin layer to the affected area <strong>2–4 times daily</strong> while having symptoms.</div>
+<div class="line"><span class="badge rph">RPH</span> If your symptoms get worse or don't improve after <strong>7 days</strong>, I would reach out to your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> You may notice some mild burning or stinging when you first apply it — that's normal and should go away quickly. Just make sure not to use it for more than 7 days in a row to avoid skin thinning.</div>
+<div class="line"><span class="badge rph">RPH</span> You should notice this medication take effect within a day or two, with the biggest difference after consistent use.</div>
+<div class="line"><span class="badge rph">RPH</span> Other non-medical things you can do to ease your symptoms include using <strong>lukewarm water only</strong> when bathing, and wearing <strong>loose, breathable cotton clothing</strong> while avoiding fragranced soaps or detergents.</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, can I have you repeat back some of what was said today?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if there were signs of a skin infection, or if the patient were under 2 years old, I would refer rather than treat with OTC.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge pt">PT</span> I'll apply a thin layer to just the rash 2–4 times a day, not use it more than 7 days, and see my doctor if it gets infected or doesn't improve.</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div></div>
+      </div>
+    </div>
+
+    <div class="script-panel" id="atopic-s2">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Can you tell me about the rash — where is it, and how long have you had it?</div>
+<div class="line"><span class="badge rph">RPH</span> How would you describe it — dry and scaly, or more like blisters or weeping patches?</div>
+<div class="line"><span class="badge rph">RPH</span> On a scale of 1–10 how bad is the itching? Anything making it better or worse?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC products or herbal/dietary supplements?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Any medication allergies — and what was the reaction?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend <strong>hydrocortisone 1% cream</strong> — used to treat the inflammation, itching, and redness of atopic or contact dermatitis.</div>
+<div class="line"><span class="badge rph">RPH</span> Apply a thin layer <strong>2–4 times daily</strong>. Do not use for more than <strong>7 consecutive days</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> You may notice mild burning or stinging — normal. Skin thinning occurs with overuse.</div>
+<div class="line"><span class="badge rph">RPH</span> If not better in 7 days or signs of infection appear, see your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Two non-drug measures: first, use <strong>lukewarm water only</strong> when bathing. Second, wear <strong>loose cotton clothing</strong> and avoid fragranced soaps.</div>
+<div class="line"><span class="badge rph">RPH</span> Can I have you repeat back some of what we went over?</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if there were signs of skin infection or the patient were under 2, I would refer rather than treat with OTC.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge rph">RPH</span> Can you repeat back the key points for me?</div>
+<div class="line"><span class="badge rph">RPH</span> Great — hope you feel better soon!</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="xcard referral">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🏥</span> Referral Criteria <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="rl"><li>Signs of infection: pus, fever, red streaking</li><li>Rash covers large area or involves face/eyelids</li><li>No improvement after 7 days of OTC therapy</li><li>Blistering, severe swelling, or mucous membrane involvement</li><li>Child under 2 — refer before recommending hydrocortisone</li></ul></div>
+  </div>
+
+  <div class="xcard medlist">
+    <div class="xcard-head" onclick="toggleX(this)"><span>📋</span> Full Med List <span class="chev">▼</span></div>
+    <div class="xcard-body"><div class="med-grid"><div class="med-row"><span class="med-priority first">1st</span><div><strong>Hydrocortisone 1%</strong> — mild topical corticosteroid; 2–4x daily; max 7 consecutive days<div class="med-info">I'm going to recommend hydrocortisone 1% cream — this is used to treat the inflammation, itching, and redness of eczema or contact dermatitis. Apply a thin layer to the affected area 2–4 times daily while having symptoms. You should notice improvement within a day or two with consistent use. You may notice mild burning or stinging when you first apply it — that's normal and goes away quickly. Just make sure not to use it more than 7 days in a row to avoid skin thinning. If not better in 7 days or signs of infection appear, reach out to your doctor.
+
+🌿 <strong>Non-drug:</strong> Use lukewarm water only when bathing; wear loose breathable cotton clothing.
+👶 <strong>Min age:</strong> >2 years (refer if younger)</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Colloidal Oatmeal (Aveeno)</strong> — anti-inflammatory bath soak; 10–15 min lukewarm water<div class="med-info">You can also use a colloidal oatmeal bath — this is used to soothe itching and inflammation. Add one packet to a lukewarm bath and soak for 10–15 minutes as needed. You should notice relief during or shortly after the bath. It's very well tolerated with no real side effects.
+
+🌿 <strong>Non-drug:</strong> Use lukewarm water only when bathing; wear loose breathable cotton clothing.
+👶 <strong>Min age:</strong> Any age</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Aluminum Acetate (Domeboro)</strong> — astringent compress for weeping/oozing lesions<div class="med-info">If there are weeping or oozing patches, aluminum acetate solution — Domeboro — is a good option. This is used as an astringent compress to help dry out those areas. Dissolve one packet in a pint of water, soak a cloth in the solution, and apply it to the affected area for 15–20 minutes a few times a day. You should notice it helping the oozing settle down within a day or two. It's very well tolerated with no significant side effects.
+
+🌿 <strong>Non-drug:</strong> Lukewarm baths; avoid fragrance triggers.
+👶 <strong>Min age:</strong> >2 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Moisturizers (CeraVe, Vanicream)</strong> — fragrance-free; apply after every bath to restore skin barrier<div class="med-info">A fragrance-free moisturizer like CeraVe, Vanicream, or Eucerin is essential for protecting the skin barrier. Apply it right after bathing while the skin is still slightly damp to lock in moisture. Use it as often as needed — at least twice a day. There are no side effects. Look for products labeled fragrance-free rather than unscented, as unscented can still contain masking fragrances.
+
+🌿 <strong>Non-drug:</strong> Apply after bathing while skin is damp; avoid fragranced products.
+👶 <strong>Min age:</strong> Any age</div></div></div></div></div>
+  </div>
+
+  <div class="xcard nondrug">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🌿</span> Non-Drug Therapy <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="nl2"><li>Lukewarm water only — hot water worsens itch</li><li>Pat dry gently; never rub</li><li>Identify and avoid triggers: fragrances, dyes, latex, nickel, harsh soaps</li><li>Loose, breathable cotton clothing; keep nails short</li><li>Use a humidifier in dry environments</li><li>Fragrance-free laundry detergent; wash new clothes before wearing</li></ul></div>
+  </div>
+
+</div>
+
+<div class="section" id="sec-cold">
+  <div class="sh">
+    <h2>Common Cold &amp; Allergy</h2>
+    <p class="desc">Distinguish viral URI from allergic rhinitis before recommending.</p>
+  </div>
+  <div class="meds-row">
+    <span class="ml">Primary Rec:</span>
+    <span class="med-tag hi">Loratadine / Cetirizine / Fexofenadine</span><span class="med-tag hi">Fluticasone / Budesonide Nasal</span><span class="med-tag hi">Pseudoephedrine</span><span class="med-tag hi">Guaifenesin / DXM</span>
+  </div>
+
+  <div class="script-panels">
+
+    <div class="script-panel active" id="cold-s1">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Hi, how can I help you?</div>
+<div class="line"><span class="badge pt">PT</span> I've been sneezing a lot and my nose won't stop running.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, before I can provide you with a recommendation I'd like to get some background information about you.</div>
+<div class="line"><span class="badge rph">RPH</span> Can you tell me a bit more about these cold and allergy symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Would you describe it more as sneezing and itchy eyes, or more like congestion, body aches, and a sore throat?</div>
+<div class="line"><span class="badge rph">RPH</span> I see, ok — how long have you been having these symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you tried anything that's made your symptoms any better or any worse?</div>
+<div class="line"><span class="badge pt">PT</span> No, I haven't tried anything yet.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, that gives us a fresh slate to start.</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any medications regularly?</div>
+<div class="line"><span class="badge rph">RPH</span> Any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC, vitamins, herbals, supplements — anything like that?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have any allergies to any medications — and what happens when you take it?</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, I'll make sure to document that. Would you mind giving me your birthday?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend a product today — it's called <strong>loratadine (Claritin) 10 mg</strong>. You'll take <strong>one tablet once daily</strong> while having symptoms.</div>
+<div class="line"><span class="badge rph">RPH</span> If your symptoms get worse or don't resolve after <strong>10–14 days</strong>, I would reach out to your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Some people notice mild drowsiness — if that's a concern for you, try taking it in the evening instead.</div>
+<div class="line"><span class="badge rph">RPH</span> You should notice this medication take effect within a few hours, with the biggest difference after taking it consistently each day.</div>
+<div class="line"><span class="badge rph">RPH</span> Other non-medical things you can do to ease your symptoms include <strong>rinsing with a saline nasal spray</strong> daily to clear allergens, and making sure you're <strong>staying well hydrated</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, can I have you repeat back some of what was said today?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if you had a fever ≥100.4°F, chest pain, shortness of breath, or symptoms of a sinus or ear infection, I would refer to a physician rather than recommend OTC self-treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge pt">PT</span> I'll take one tablet of loratadine once a day, see a doctor if not better in 10–14 days, and use saline spray and stay hydrated.</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div></div>
+      </div>
+    </div>
+
+    <div class="script-panel" id="cold-s2">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Can you tell me more about your symptoms — runny nose, congestion, sneezing?</div>
+<div class="line"><span class="badge rph">RPH</span> Is the discharge clear and watery, or thick and discolored?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have itchy, watery eyes? Anything making symptoms better or worse?</div>
+<div class="line"><span class="badge rph">RPH</span> How long have you had these symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any prescription medications — especially for blood pressure?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC products or herbal/dietary supplements?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Any medication allergies — and what was the reaction?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> <em>For allergies:</em> I'm recommending <strong>loratadine (Claritin) 10 mg</strong> once daily — used to relieve sneezing, runny nose, and itchy eyes from allergic rhinitis. Take it regularly during allergy season.</div>
+<div class="line"><span class="badge rph">RPH</span> For nasal congestion: <strong>fluticasone (Flonase)</strong> — 1–2 sprays per nostril once daily. Most effective for allergic rhinitis. Takes a few days for full effect.</div>
+<div class="line"><span class="badge rph">RPH</span> <em>For a cold:</em> <strong>pseudoephedrine (Sudafed)</strong> 30–60 mg every 4–6 hours. Avoid if high blood pressure or heart disease.</div>
+<div class="line"><span class="badge rph">RPH</span> If symptoms don't improve in 10–14 days or you develop a fever, see your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Two non-drug measures: first, <strong>rinse with saline nasal spray</strong> daily. Second, <strong>stay well hydrated</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Can I have you repeat back some of what we went over?</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if you had symptoms of a sinus infection, ear infection, or other bacterial infection — like facial pain, ear pain, or thick colored discharge — I would refer to a physician rather than recommend OTC self-treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge rph">RPH</span> Can you repeat back the key points for me?</div>
+<div class="line"><span class="badge rph">RPH</span> Great — feel better!</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="xcard referral">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🏥</span> Referral Criteria <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="rl"><li>Fever above 101.5°F or lasting more than 3 days</li><li>Symptoms lasting more than 10–14 days without improvement</li><li>Symptoms of sinus infection, ear infection, or bronchitis — facial pain, ear pain, thick colored discharge</li><li>Children under 12 or pregnant/lactating patients — refer to HCP before OTC treatment</li><li>Wheezing, shortness of breath, or symptoms of uncontrolled asthma or COPD</li><li>Shortness of breath or wheezing</li><li>Child under 4 — OTC cold medications not recommended</li></ul></div>
+  </div>
+
+  <div class="xcard medlist">
+    <div class="xcard-head" onclick="toggleX(this)"><span>📋</span> Full Med List <span class="chev">▼</span></div>
+    <div class="xcard-body"><div class="med-grid"><div class="med-row"><span class="med-priority first">1st</span><div><strong>Loratadine (Claritin)</strong> — non-drowsy antihistamine; once daily<div class="med-info">I'm going to recommend loratadine 10 mg — this is used to relieve sneezing, runny nose, and itchy eyes caused by allergic rhinitis. You'll take one tablet once daily. Take it consistently every day during allergy season, not just when symptoms flare up. You should notice it working within a few hours, with the biggest difference after taking it consistently each day. Some people notice mild drowsiness — if that's a concern, try taking it in the evening.
+
+🌿 <strong>Non-drug:</strong> Saline nasal rinse daily; keep windows closed on high pollen days.
+👶 <strong>Min age:</strong> >6 years (2–6 consult HCP)</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Cetirizine (Zyrtec)</strong> — non-drowsy antihistamine; mild sedation possible<div class="med-info">I'm going to recommend cetirizine 10 mg — this is used to relieve sneezing, runny nose, and itchy eyes from allergic rhinitis. You'll take one tablet once daily. You should notice it working within about an hour. It tends to be a little more sedating than loratadine, so taking it in the evening is a good idea.
+
+🌿 <strong>Non-drug:</strong> Saline nasal rinse daily; shower after outdoor exposure to remove allergens.
+👶 <strong>Min age:</strong> >6 years (2–6 consult HCP)</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Fexofenadine (Allegra)</strong> — non-drowsy antihistamine; least sedating<div class="med-info">I'm going to recommend fexofenadine 180 mg — this is used to relieve sneezing, runny nose, and itchy eyes from allergic rhinitis. You'll take one tablet once daily. It's the least sedating of the three antihistamines. Just avoid taking it with antacids as that can reduce how well it works. You should notice it kicking in within about an hour.
+
+🌿 <strong>Non-drug:</strong> Saline nasal rinse daily; use HEPA air filter indoors.
+👶 <strong>Min age:</strong> >12 years (6–12 lower dose)</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Fluticasone nasal (Flonase)</strong> — intranasal corticosteroid; most effective for allergic rhinitis; 1–2 sprays/nostril daily<div class="med-info">I'm going to recommend fluticasone nasal spray — this is used to treat nasal congestion, sneezing, and runny nose from allergic rhinitis, and it's actually the most effective option for nasal allergy symptoms. Use 1–2 sprays in each nostril once daily. Make sure to prime it before the first use. It does take a few days to reach full effect, so don't expect immediate relief. You may notice mild nasal irritation or occasional nosebleeds.
+
+🌿 <strong>Non-drug:</strong> Saline nasal rinse before using spray; keep windows closed on high pollen days.
+👶 <strong>Min age:</strong> >4 years</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Budesonide nasal (Rhinocort)</strong> — intranasal corticosteroid; same class as fluticasone<div class="med-info">I'm going to recommend budesonide nasal spray — this is used to treat nasal congestion and runny nose from allergic rhinitis. Use 1–2 sprays in each nostril once daily. Same as other nasal steroids, it takes a few days for the full effect. You may notice mild nasal irritation.
+
+🌿 <strong>Non-drug:</strong> Saline nasal rinse; avoid known allergen triggers.
+👶 <strong>Min age:</strong> >6 years</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Pseudoephedrine (Sudafed)</strong> — oral decongestant; behind counter; avoid in HTN/CV disease/MAOIs<div class="med-info">I'm going to recommend pseudoephedrine 30–60 mg — this is used to relieve nasal congestion from a cold or allergies. Take it every 4–6 hours as needed, no more than 240 mg in a day. It's kept behind the pharmacy counter so I'll grab that for you. You should notice it working within 30–60 minutes. You may notice an increased heart rate or trouble sleeping — avoid taking it close to bedtime, and do not use it if you have high blood pressure or heart disease.
+
+🌿 <strong>Non-drug:</strong> Stay well hydrated to thin secretions; use a humidifier.
+👶 <strong>Min age:</strong> >12 years</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Guaifenesin (Mucinex)</strong> — expectorant for productive cough; take with full glass of water<div class="med-info">I'm going to recommend guaifenesin — this is used to loosen and thin mucus in a productive cough so it's easier to clear. Take 200–400 mg every 4 hours as needed. Make sure you drink a full glass of water with it — that's really important for it to work properly. You should notice it helping within about 30 minutes. If you don't drink enough water with it, you may feel some nausea.
+
+🌿 <strong>Non-drug:</strong> Stay well hydrated — fluids help thin mucus; use a humidifier.
+👶 <strong>Min age:</strong> >12 years (some formulations >6)</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Dextromethorphan (DM)</strong> — antitussive; suppresses dry non-productive cough<div class="med-info">I'm going to recommend dextromethorphan — this is used to suppress a dry, non-productive cough. Take 10–20 mg every 4–6 hours as needed, no more than 120 mg in a day. You should notice it working within 15–30 minutes. You may notice some drowsiness or dizziness.
+
+🌿 <strong>Non-drug:</strong> Honey (1 tsp) to soothe cough; elevate head of bed to reduce nighttime cough.
+👶 <strong>Min age:</strong> >12 years (do not use in children <12)</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Oxymetazoline (Afrin)</strong> — topical nasal decongestant; fast relief; MAX 3 DAYS — rebound congestion risk<div class="med-info">If you need fast nasal relief, oxymetazoline nasal spray — Afrin — works very quickly. Use 2–3 sprays per nostril every 10–12 hours as needed. The most important thing to know is you cannot use it for more than 3 days in a row — if you do, you'll get rebound congestion where your nose becomes even more stuffed up when the spray wears off, and it can become very hard to stop using it.
+
+🌿 <strong>Non-drug:</strong> Saline nasal spray; stay hydrated.
+👶 <strong>Min age:</strong> >6 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Diphenhydramine (Benadryl)</strong> — 1st-gen antihistamine; very sedating; bedtime use only<div class="med-info">Diphenhydramine is another antihistamine option — it works well but causes significant drowsiness, so it's really only appropriate at bedtime. Take 25–50 mg at night as needed. Do not drive or operate machinery after taking it. Avoid in elderly patients — it's on the Beers Criteria due to fall risk, urinary retention, and confusion. Don't combine with alcohol or other sedatives.
+
+🌿 <strong>Non-drug:</strong> Saline nasal rinse; avoid allergen triggers.
+👶 <strong>Min age:</strong> >12 years OTC (do not use in children <12 for cold symptoms)</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Chlorpheniramine</strong> — 1st-gen antihistamine; less sedating than diphenhydramine<div class="med-info">Chlorpheniramine is a first-generation antihistamine — less sedating than diphenhydramine but still causes some drowsiness. Dose is 4 mg every 4–6 hours as needed. It works within 30–60 minutes. Still not as convenient as the once-daily non-drowsy options, but a reasonable alternative.
+
+🌿 <strong>Non-drug:</strong> Saline nasal rinse; avoid allergen triggers.
+👶 <strong>Min age:</strong> >12 years OTC</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Triamcinolone nasal (Nasacort)</strong> — intranasal corticosteroid; same class as fluticasone<div class="med-info">Triamcinolone nasal spray — Nasacort — is another intranasal corticosteroid, same class as Flonase. Use 1–2 sprays per nostril once daily. Takes a few days to reach full effect. Good option if the patient can't tolerate fluticasone or prefers a different brand.
+
+🌿 <strong>Non-drug:</strong> Saline nasal rinse; keep windows closed during high pollen.
+👶 <strong>Min age:</strong> >6 years (2–6 consult HCP)</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Azelastine nasal</strong> — intranasal antihistamine; faster onset than nasal steroids<div class="med-info">Azelastine is an intranasal antihistamine — it works faster than nasal steroids, usually within 15 minutes. Use 1–2 sprays per nostril twice daily. It can cause a bitter taste or mild drowsiness. Good for patients who need quicker nasal symptom relief.
+
+🌿 <strong>Non-drug:</strong> Saline nasal rinse; shower after outdoor exposure.
+👶 <strong>Min age:</strong> >6 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Cromolyn sodium nasal</strong> — mast cell stabilizer; preventive only; start before exposure<div class="med-info">Cromolyn sodium nasal spray is a mast cell stabilizer — it's used to prevent allergy symptoms rather than treat them after they start. It needs to be started 1–2 weeks before allergen exposure to be effective. Use 1 spray per nostril 3–6 times daily. Very safe with minimal side effects — good option for pregnant patients or those who prefer to avoid steroids.
+
+🌿 <strong>Non-drug:</strong> Avoid allergen exposure; use HEPA air filters.
+👶 <strong>Min age:</strong> >2 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Saline nasal spray</strong> — clears allergens/mucus; safe daily; no drug interactions<div class="med-info">Saline nasal spray is a simple but effective option — it's used to rinse out allergens, irritants, and mucus from the nasal passages. It can be used as often as needed with no side effects and no drug interactions. It works immediately. Good to recommend alongside any other nasal treatment.
+
+🌿 <strong>Non-drug:</strong> Stay hydrated; use a humidifier.
+👶 <strong>Min age:</strong> Any age</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Zinc lozenges</strong> — may shorten cold duration if started within 24 hrs<div class="med-info">Zinc lozenges may help shorten the duration of a cold if started within the first 24 hours of symptoms. Take one lozenge every 2–3 hours while awake. Avoid taking on an empty stomach — it can cause nausea. Not recommended long-term as excess zinc can cause copper deficiency.
+
+🌿 <strong>Non-drug:</strong> Stay hydrated; rest.
+👶 <strong>Min age:</strong> >12 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Echinacea</strong> — limited evidence; generally safe short-term<div class="med-info">Echinacea has limited and mixed evidence for reducing cold duration or severity, but it's generally safe short-term. Dosing varies by product — follow label instructions. Avoid in patients with autoimmune conditions or allergies to the daisy family. Not recommended for long-term use.
+
+🌿 <strong>Non-drug:</strong> Rest; stay hydrated.
+👶 <strong>Min age:</strong> >12 years (avoid in young children)</div></div></div></div></div>
+  </div>
+
+  <div class="xcard nondrug">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🌿</span> Non-Drug Therapy <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="nl2"><li>Saline nasal spray or rinse — clears allergens/mucus, safe daily</li><li>Stay hydrated — thins mucus secretions</li><li>Honey (1 tsp) for cough in adults/children over 1 year</li><li>Allergy: keep windows closed on high pollen days; shower after outdoor exposure</li><li>Rest — critical for immune recovery</li></ul></div>
+  </div>
+
+</div>
+
+<div class="section" id="sec-constipation">
+  <div class="sh">
+    <h2>Constipation</h2>
+    <p class="desc">Fewer than 3 BMs/week or difficult/incomplete evacuation.</p>
+  </div>
+  <div class="meds-row">
+    <span class="ml">Primary Rec:</span>
+    <span class="med-tag hi">PEG 3350 (MiraLax)</span><span class="med-tag hi">Psyllium / Wheat Dextrin</span><span class="med-tag ">Docusate</span><span class="med-tag ">Bisacodyl</span><span class="med-tag ">Senna</span>
+  </div>
+
+  <div class="script-panels">
+
+    <div class="script-panel active" id="constipation-s1">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Hi, how can I help you?</div>
+<div class="line"><span class="badge pt">PT</span> I haven't been able to go to the bathroom in a few days.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, before I can provide you with a recommendation I'd like to get some background information about you.</div>
+<div class="line"><span class="badge rph">RPH</span> Can you tell me a bit more about this constipation?</div>
+<div class="line"><span class="badge rph">RPH</span> When you do go, is it painful? Would you describe the stool as hard or pellet-like?</div>
+<div class="line"><span class="badge rph">RPH</span> I see, ok — how long have you been having these symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Any bloating or cramping — is that anywhere in particular?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you tried anything that's made your symptoms any better or any worse?</div>
+<div class="line"><span class="badge pt">PT</span> No, I haven't tried anything yet.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, that gives us a fresh slate to start.</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any medications regularly?</div>
+<div class="line"><span class="badge rph">RPH</span> Any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC, vitamins, herbals, supplements — anything like that?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have any allergies to any medications — and what happens when you take it?</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, I'll make sure to document that. Would you mind giving me your birthday?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend a product today — it's called <strong>PEG 3350 (MiraLax)</strong>. You'll mix <strong>1 capful (17 g)</strong> into any beverage and drink it <strong>once daily</strong> while having symptoms.</div>
+<div class="line"><span class="badge rph">RPH</span> If your symptoms get worse or don't improve after <strong>a few days</strong>, I would reach out to your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> If you notice loose stools, that usually means the dose is a little too high — just cut back slightly and that should take care of it.</div>
+<div class="line"><span class="badge rph">RPH</span> MiraLax is generally very well tolerated — the main thing to watch for is loose or watery stools, which usually means the dose is a little high. If that happens, just cut back slightly.</div>
+<div class="line"><span class="badge rph">RPH</span> You should notice this medication take effect in around <strong>1–3 days</strong>, with the biggest difference by day 3.</div>
+<div class="line"><span class="badge rph">RPH</span> Other non-medical things you can do to ease your symptoms include drinking at least <strong>8 glasses of water daily</strong>, and increasing <strong>fiber in your diet</strong> through fruits, vegetables, and whole grains.</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, can I have you repeat back some of what was said today?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if you had blood in the stool, severe abdominal pain, or unintentional weight loss, I would refer rather than recommend OTC treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge pt">PT</span> I'll mix one capful into a drink once a day, expect results in 1–3 days, drink plenty of water, and see a doctor if no improvement or symptoms worsen.</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div></div>
+      </div>
+    </div>
+
+    <div class="script-panel" id="constipation-s2">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> How many days has it been since your last bowel movement?</div>
+<div class="line"><span class="badge rph">RPH</span> Is it painful? Would you describe the stool as hard or pellet-like?</div>
+<div class="line"><span class="badge rph">RPH</span> Any bloating or cramping? Anything making it better or worse?</div>
+<div class="line"><span class="badge rph">RPH</span> Is this new or ongoing? Any blood in the stool?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC products or herbal/dietary supplements?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Any medication allergies — and what was the reaction?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm recommending <strong>PEG 3350 (MiraLax)</strong> — used to treat occasional constipation by drawing water into the colon. Mix <strong>1 capful in any beverage once daily</strong>. Works in 1–3 days.</div>
+<div class="line"><span class="badge rph">RPH</span> Side effects are minimal. If no improvement after a few days, see your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Two non-drug measures: first, drink at least <strong>8 glasses of water daily</strong>. Second, <strong>increase dietary fiber</strong> through fruits, vegetables, and whole grains.</div>
+<div class="line"><span class="badge rph">RPH</span> Can I have you repeat back some of what we went over?</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if you had blood in the stool, severe abdominal pain, or unintentional weight loss, I would refer rather than recommend OTC treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge rph">RPH</span> Can you repeat back the key points for me?</div>
+<div class="line"><span class="badge rph">RPH</span> Great — hope that helps!</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="xcard referral">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🏥</span> Referral Criteria <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="rl"><li>Blood in stool or rectal bleeding</li><li>Unintentional weight loss</li><li>More than 2 weeks without improvement</li><li>Severe abdominal pain, vomiting, or distension — possible obstruction</li><li>New onset in patient over 50</li><li>Pencil-thin stools</li></ul></div>
+  </div>
+
+  <div class="xcard medlist">
+    <div class="xcard-head" onclick="toggleX(this)"><span>📋</span> Full Med List <span class="chev">▼</span></div>
+    <div class="xcard-body"><div class="med-grid"><div class="med-row"><span class="med-priority first">1st</span><div><strong>PEG 3350 (MiraLax)</strong> — osmotic; gentle; non-habit-forming; 1 capful daily; works in 1–3 days<div class="med-info">I'm going to recommend PEG 3350, which you'll find as MiraLax — this is used to treat occasional constipation by drawing water into the colon to soften the stool. Mix one capful — that's 17 grams — into any beverage and drink it once daily. You should notice it working within 1–3 days, with the biggest difference by day 3. If you notice loose or watery stools, that usually means the dose is a little high — just cut back slightly.
+
+🌿 <strong>Non-drug:</strong> 8+ glasses of water daily; increase dietary fiber through fruits, vegetables, and whole grains.
+👶 <strong>Min age:</strong> >17 years OTC (consult HCP for younger)</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Psyllium (Metamucil)</strong> — bulk-forming fiber; must take with full glass of water<div class="med-info">I'm going to recommend psyllium fiber — this is used to treat constipation by adding bulk to the stool. Mix one teaspoon or packet into a full glass of water and take it 1–3 times daily with meals. This one is really important — you must drink a full glass of water with every dose or it can actually make constipation worse. You should notice it working within 12–72 hours. Some bloating or gas is possible as your body adjusts.
+
+🌿 <strong>Non-drug:</strong> 8+ glasses of water daily; daily exercise stimulates bowel motility.
+👶 <strong>Min age:</strong> >12 years</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Wheat Dextrin (Benefiber)</strong> — bulk-forming fiber; dissolves clear; must take with full glass of water<div class="med-info">I'm going to recommend wheat dextrin — you'll find it as Benefiber. This is used to treat constipation by adding soluble fiber to your diet. It dissolves clear so you can mix it into anything. Take 2 teaspoons in a full glass of liquid up to 3 times daily. Same as psyllium — adequate fluid is essential. You should notice it working within 12–72 hours.
+
+🌿 <strong>Non-drug:</strong> Stay well hydrated; increase dietary fiber intake.
+👶 <strong>Min age:</strong> >12 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Docusate (Colace)</strong> — stool softener; mild; preventive use; does not stimulate BM on its own<div class="med-info">Docusate sodium — Colace — is a stool softener rather than a laxative. It's used preventively to keep stool soft, often for patients who are post-surgery, on opioids, or who need to avoid straining. Take 100 mg once or twice daily. It does not cause a bowel movement on its own — it just softens the stool over time. Takes 1–3 days to work. Very well tolerated.
+
+🌿 <strong>Non-drug:</strong> Stay hydrated; increase fiber.
+👶 <strong>Min age:</strong> >2 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Bisacodyl (Dulcolax)</strong> — stimulant laxative; 6–12 hrs oral; short-term only<div class="med-info">Bisacodyl is a stimulant laxative — it's used to stimulate bowel contractions when a more immediate result is needed. Take 5–10 mg orally and expect a bowel movement in 6–12 hours. Also available as a suppository which works in 15–60 minutes. Use short-term only — chronic use can lead to dependence and electrolyte imbalances. Take on an empty stomach and do not crush or chew the tablet.
+
+🌿 <strong>Non-drug:</strong> Stay hydrated; increase dietary fiber.
+👶 <strong>Min age:</strong> >6 years (oral); >2 years (suppository)</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Senna (Senokot)</strong> — stimulant laxative; 6–12 hrs oral; short-term only<div class="med-info">Senna is another stimulant laxative — similar to bisacodyl. Take 1–2 tablets at bedtime and expect a result in 6–12 hours, usually by morning. Use short-term only. Commonly used in palliative care and for opioid-induced constipation alongside a stool softener. May cause cramping.
+
+🌿 <strong>Non-drug:</strong> Stay hydrated; increase dietary fiber.
+👶 <strong>Min age:</strong> >12 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Magnesium Hydroxide (Milk of Magnesia)</strong> — osmotic; avoid in renal impairment<div class="med-info">Magnesium hydroxide — Milk of Magnesia — is an osmotic laxative that draws water into the bowel. Take 30–60 mL of the liquid or 2–4 tablets at bedtime. Works in 6–12 hours. Use with caution in patients with kidney disease as magnesium can accumulate. Generally well tolerated but can cause cramping or diarrhea if too much is taken.
+
+🌿 <strong>Non-drug:</strong> Stay hydrated; increase fiber intake.
+👶 <strong>Min age:</strong> >12 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Calcium Polycarbophil</strong> — bulk-forming; needs adequate fluid intake<div class="med-info">Calcium polycarbophil is a bulk-forming fiber supplement similar to psyllium. Take 1 gram up to 4 times daily with a full glass of water. Must have adequate fluid intake or it can worsen constipation. Works in 12–72 hours. Good option for patients who don't tolerate psyllium.
+
+🌿 <strong>Non-drug:</strong> Stay well hydrated; increase dietary fiber.
+👶 <strong>Min age:</strong> >12 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Glycerin Suppository</strong> — rectal; works in 15–30 min; last resort<div class="med-info">A glycerin suppository is a quick rectal option — used when oral laxatives haven't worked or a faster result is needed. Insert rectally and expect a result within 15–30 minutes. Use as a last resort, not for routine use. Very safe with minimal systemic absorption.
+
+🌿 <strong>Non-drug:</strong> Stay hydrated; increase fiber.
+👶 <strong>Min age:</strong> >2 years (adult formulation >12)</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Sodium Phosphate Enema (Fleet)</strong> — rectal; works in minutes; last resort; avoid in renal disease<div class="med-info">A Fleet enema is a rectal option used when rapid relief is needed — works within minutes. Insert the tip rectally and squeeze the contents slowly. Use as a last resort only. Avoid in patients with kidney disease, heart failure, or on sodium-restricted diets as phosphate can be absorbed systemically.
+
+🌿 <strong>Non-drug:</strong> Stay hydrated; increase dietary fiber.
+👶 <strong>Min age:</strong> >12 years</div></div></div></div></div>
+  </div>
+
+  <div class="xcard nondrug">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🌿</span> Non-Drug Therapy <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="nl2"><li>8+ glasses of water daily</li><li>Increase dietary fiber to 25–35 g/day</li><li>Daily exercise — even a 30-min walk stimulates motility</li><li>Respond promptly to urge; establish a post-breakfast routine</li><li>Elevate feet on a stool while on toilet (squat position)</li></ul></div>
+  </div>
+
+</div>
+
+<div class="section" id="sec-diarrhea">
+  <div class="sh">
+    <h2>Diarrhea</h2>
+    <p class="desc">Acute loose/watery stools. Prevent dehydration first.</p>
+  </div>
+  <div class="meds-row">
+    <span class="ml">Primary Rec:</span>
+    <span class="med-tag hi">Loperamide (Imodium)</span><span class="med-tag hi">Oral Rehydration Solution</span><span class="med-tag ">Bismuth Subsalicylate</span><span class="med-tag ">Probiotics</span>
+  </div>
+
+  <div class="script-panels">
+
+    <div class="script-panel active" id="diarrhea-s1">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Hi, how can I help you?</div>
+<div class="line"><span class="badge pt">PT</span> I've had really bad diarrhea since yesterday.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, before I can provide you with a recommendation I'd like to get some background information about you.</div>
+<div class="line"><span class="badge rph">RPH</span> Can you tell me a bit more about this diarrhea?</div>
+<div class="line"><span class="badge rph">RPH</span> How would you describe the stools — are they very watery, or more loose? And have you noticed any blood or mucus?</div>
+<div class="line"><span class="badge rph">RPH</span> I see, ok — how long have you been having these symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Any cramping or abdominal pain — is it all over or more in one area?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you tried anything that's made your symptoms any better or any worse?</div>
+<div class="line"><span class="badge pt">PT</span> No, I haven't tried anything yet.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, that gives us a fresh slate to start.</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any medications regularly?</div>
+<div class="line"><span class="badge rph">RPH</span> Any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC, vitamins, herbals, supplements — anything like that?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have any allergies to any medications — and what happens when you take it?</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, I'll make sure to document that. Would you mind giving me your birthday?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend a product today — it's called <strong>loperamide (Imodium)</strong>. You'll take <strong>2 tablets (4 mg)</strong> to start, then <strong>1 tablet after each loose stool</strong>, up to 8 tablets per day while having symptoms.</div>
+<div class="line"><span class="badge rph">RPH</span> If your symptoms get worse or don't improve after <strong>2 days</strong>, I would reach out to your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> If you take too much you may notice constipation — if that happens just stop taking it and it should resolve on its own.</div>
+<div class="line"><span class="badge rph">RPH</span> You should notice this medication take effect fairly quickly — within a few hours of the first dose.</div>
+<div class="line"><span class="badge rph">RPH</span> Other non-medical things you can do to ease your symptoms include following the <strong>BRAT diet</strong> — bananas, rice, applesauce, and toast, and making sure you're <strong>staying hydrated</strong> with an oral rehydration solution like Pedialyte.</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, can I have you repeat back some of what was said today?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if you had blood or mucus in the stool, a high fever, or signs of severe dehydration, I would refer rather than recommend OTC treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge pt">PT</span> Two tablets to start, then one after each loose stool, max 8 a day. BRAT diet, stay hydrated with Pedialyte, and see a doctor if not better in 2 days.</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div></div>
+      </div>
+    </div>
+
+    <div class="script-panel" id="diarrhea-s2">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> How many loose stools have you had? Any blood or mucus in the stool?</div>
+<div class="line"><span class="badge rph">RPH</span> Any cramping, nausea, vomiting, or fever?</div>
+<div class="line"><span class="badge rph">RPH</span> Any recent travel or change in diet? Anything making it better or worse?</div>
+<div class="line"><span class="badge rph">RPH</span> Any signs of dehydration — dizziness, dry mouth, dark urine?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any prescription medications — especially antibiotics?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC products or herbal/dietary supplements?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Any medication allergies — and what was the reaction?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> First priority — <strong>stay hydrated</strong> with an <strong>oral rehydration solution (Pedialyte)</strong> — used to replace fluids and electrolytes.</div>
+<div class="line"><span class="badge rph">RPH</span> For symptom control: <strong>loperamide (Imodium)</strong> — used to slow bowel movements. <strong>2 tablets (4 mg) to start, then 1 after each loose stool</strong>, up to 8/day. Do not use with fever or bloody stool.</div>
+<div class="line"><span class="badge rph">RPH</span> If not improving after 2 days or you develop a fever, see your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Two non-drug measures: first, follow the <strong>BRAT diet</strong> — bananas, rice, applesauce, toast. Second, <strong>avoid dairy, caffeine, and fatty foods</strong> until resolved.</div>
+<div class="line"><span class="badge rph">RPH</span> Can I have you repeat back some of what we went over?</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if you had blood in your stool, high fever, or severe dehydration, I would refer rather than recommend OTC treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge rph">RPH</span> Can you repeat back the key points for me?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect — feel better!</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="xcard referral">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🏥</span> Referral Criteria <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="rl"><li>Blood or mucus in stool</li><li>Fever above 101.5°F</li><li>Signs of significant dehydration: confusion, dizziness, markedly decreased urine</li><li>Lasting more than 2 days in adults; 24 hours in infants/elderly</li><li>Recent antibiotics with persistent diarrhea — possible C. diff</li><li>Infant under 1 year — always refer</li></ul></div>
+  </div>
+
+  <div class="xcard medlist">
+    <div class="xcard-head" onclick="toggleX(this)"><span>📋</span> Full Med List <span class="chev">▼</span></div>
+    <div class="xcard-body"><div class="med-grid"><div class="med-row"><span class="med-priority first">1st</span><div><strong>Loperamide (Imodium)</strong> — 4 mg initially then 2 mg after each loose stool; max 16 mg/day; avoid if fever or bloody stool<div class="med-info">I'm going to recommend loperamide — this is used to slow down bowel movements and reduce the frequency of loose stools. Take 2 tablets — that's 4 mg — to start, then 1 tablet after each loose stool, up to a maximum of 8 tablets per day. You should notice it working within a few hours of the first dose. Do not use it if you have a fever or blood in your stool. If you take too much you may notice constipation — if that happens just stop taking it.
+
+🌿 <strong>Non-drug:</strong> BRAT diet (bananas, rice, applesauce, toast); avoid dairy, caffeine, and fatty foods.
+👶 <strong>Min age:</strong> >12 years (do not use in children <2; consult HCP for ages 2–12)</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Oral Rehydration Solution (Pedialyte)</strong> — replaces fluid + electrolytes; critical in all cases<div class="med-info">The most important thing here is staying hydrated with an oral rehydration solution like Pedialyte — this is used to replace the fluids and electrolytes you're losing with diarrhea. Plain water alone won't replace the electrolytes, so this is really important. Sip it frequently throughout the day. It works immediately and has no side effects.
+
+🌿 <strong>Non-drug:</strong> BRAT diet; avoid dairy, caffeine, and fatty foods until resolved.
+👶 <strong>Min age:</strong> Any age</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Bismuth Subsalicylate (Pepto-Bismol)</strong> — 30 mL or 2 tabs every 30–60 min, up to 8 doses/day; avoid with aspirin allergy or under age 12<div class="med-info">Bismuth subsalicylate — Pepto-Bismol — is used for mild diarrhea, traveler's diarrhea, and associated nausea. Take 30 mL of the liquid or 2 tablets every 30–60 minutes as needed, up to 8 doses in a day. It works within about 30 minutes. It may turn the stool and tongue black temporarily — that's normal. Avoid in patients with an aspirin allergy, children under 12 due to Reye's syndrome risk, and in patients on blood thinners.
+
+🌿 <strong>Non-drug:</strong> BRAT diet; stay hydrated with ORS.
+👶 <strong>Min age:</strong> >12 years (Reye's syndrome risk in children)</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Lactobacillus</strong> — probiotic; restores gut flora; especially for antibiotic-associated diarrhea<div class="med-info">Lactobacillus is a probiotic used to restore healthy gut bacteria, particularly helpful during or after antibiotic therapy. Dosing varies by product — follow label instructions. Take it 2 hours apart from antibiotics so the antibiotic doesn't kill it. Generally very well tolerated. May cause mild gas or bloating initially.
+
+🌿 <strong>Non-drug:</strong> BRAT diet; stay hydrated.
+👶 <strong>Min age:</strong> Varies by product; generally safe for all ages</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Bifidobacterium infantis</strong> — probiotic; adjunct for antibiotic-associated diarrhea<div class="med-info">Bifidobacterium infantis is another probiotic strain used to support gut flora restoration after antibiotic use or during diarrheal illness. Take as directed on the product label, usually once or twice daily. Well tolerated with minimal side effects.
+
+🌿 <strong>Non-drug:</strong> BRAT diet; stay hydrated.
+👶 <strong>Min age:</strong> Any age (name literally means infant)</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Saccharomyces boulardii</strong> — probiotic yeast; evidence for antibiotic-associated and traveler's diarrhea<div class="med-info">Saccharomyces boulardii is a probiotic yeast — it has good evidence specifically for antibiotic-associated diarrhea and traveler's diarrhea. Take 250–500 mg twice daily. Because it's a yeast rather than a bacteria, antibiotics won't destroy it. Well tolerated — mild gas is possible.
+
+🌿 Non-drug: BRAT diet; stay hydrated.
+👶 Min age: >3 months; consult HCP for infants</div></div></div></div></div>
+  </div>
+
+  <div class="xcard nondrug">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🌿</span> Non-Drug Therapy <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="nl2"><li>BRAT diet: Bananas, Rice, Applesauce, Toast</li><li>Avoid dairy, fatty foods, caffeine, alcohol until resolved</li><li>Small, frequent sips of clear fluids</li><li>Good hand hygiene to prevent spread</li></ul></div>
+  </div>
+
+</div>
+
+<div class="section" id="sec-fever">
+  <div class="sh">
+    <h2>Fever</h2>
+    <p class="desc">Temperature &ge;100.4&deg;F. Refer immediately if &gt;104&deg;F.</p>
+  </div>
+  <div class="meds-row">
+    <span class="ml">Primary Rec:</span>
+    <span class="med-tag hi">Acetaminophen (Tylenol)</span><span class="med-tag hi">Ibuprofen (Advil/Motrin)</span><span class="med-tag ">Naproxen</span><span class="med-tag ">Aspirin</span>
+  </div>
+
+  <div class="script-panels">
+
+    <div class="script-panel active" id="fever-s1">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Hi, how can I help you?</div>
+<div class="line"><span class="badge pt">PT</span> I've been running a fever for a couple of days.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, before I can provide you with a recommendation I'd like to get some background information about you.</div>
+<div class="line"><span class="badge rph">RPH</span> Can you tell me a bit more about this fever you've been having?</div>
+<div class="line"><span class="badge rph">RPH</span> How high has it been running? And how would you describe the other symptoms — any chills, sweating, or muscle aches?</div>
+<div class="line"><span class="badge rph">RPH</span> I see, ok — how long have you been having these symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Are the symptoms anywhere in particular — any muscle aches in a specific area?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you tried anything that's made your symptoms any better or any worse?</div>
+<div class="line"><span class="badge pt">PT</span> No, I haven't tried anything yet.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, that gives us a fresh slate to start.</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any medications regularly?</div>
+<div class="line"><span class="badge rph">RPH</span> Any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC, vitamins, herbals, supplements — anything like that?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have any allergies to any medications — and what happens when you take it?</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, I'll make sure to document that. Would you mind giving me your birthday?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend a product today — it's called <strong>acetaminophen (Tylenol) 325 mg</strong>. You'll take <strong>2 tablets</strong> every <strong>4–6 hours</strong> while having a fever.</div>
+<div class="line"><span class="badge rph">RPH</span> You don't want to take more than <strong>10 tablets in a day</strong>. If your symptoms get worse or continue despite being on the Tylenol for more than <strong>72 hours</strong>, I would reach out to your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> You may notice some stomach upset — if that happens, go ahead and take it with a little bit of food.</div>
+<div class="line"><span class="badge rph">RPH</span> You should notice this medication take effect in around <strong>30–60 minutes</strong>, with the biggest difference in about <strong>2 hours</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Other non-medical things you can do to ease your symptoms include wearing <strong>lightweight clothing and removing any heavy blankets</strong> — bundling up traps heat, and keeping your <strong>room temperature around 68°F</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, can I have you repeat back some of what was said today?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if the fever were above 104°F, or the patient were an infant under 3 months, I would refer rather than recommend OTC treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge pt">PT</span> I'm going to take 2 tablets of acetaminophen 325 mg every 4–6 hours while I have a fever, no more than 10 in a day. I'll take it with food if my stomach gets upset. Should work in 30–60 minutes. Wear light clothes, remove blankets, keep my room at 68°F. See a doctor if it doesn't improve in 72 hours.</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div></div>
+      </div>
+    </div>
+
+    <div class="script-panel" id="fever-s2">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Have you taken your temperature? What has it been reading?</div>
+<div class="line"><span class="badge rph">RPH</span> How long have you had the fever — constant or on and off?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other symptoms — chills, muscle aches, sweating, or cough?</div>
+<div class="line"><span class="badge rph">RPH</span> Is there anything making it better or worse? Have you tried anything yet?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC products or herbal/dietary supplements?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions — especially asthma or liver disease?</div>
+<div class="line"><span class="badge rph">RPH</span> Any medication allergies — and what was the reaction?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm recommending <strong>acetaminophen (Tylenol) 325 mg</strong> — an antipyretic used to reduce fever and relieve minor aches. Take <strong>2 tablets every 4–6 hours</strong>, max <strong>10 tablets/day</strong>. Only while fever is present.</div>
+<div class="line"><span class="badge rph">RPH</span> Preferred over NSAIDs here due to asthma — ibuprofen can trigger bronchospasm.</div>
+<div class="line"><span class="badge rph">RPH</span> Onset: <strong>30–60 minutes</strong>. Avoid alcohol. Check other products for acetaminophen to avoid double-dosing.</div>
+<div class="line"><span class="badge rph">RPH</span> If not improving after <strong>72 hours</strong> or spikes above 104°F, see your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Two non-drug measures: first, <strong>wear lightweight clothing and remove heavy blankets</strong>. Second, keep <strong>room temperature around 68°F</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Can I have you repeat back some of what we went over?</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if fever were above 104°F or infant under 3 months, I would refer rather than recommend OTC treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge rph">RPH</span> Can you repeat back the key points for me?</div>
+<div class="line"><span class="badge rph">RPH</span> Excellent — hope you feel better soon!</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="xcard referral">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🏥</span> Referral Criteria <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="rl"><li>Temperature above 104°F — refer immediately</li><li>Infant under 3 months with any fever</li><li>Fever lasting more than 3 days without improvement</li><li>Stiff neck, severe headache, light sensitivity — possible meningitis</li><li>Rash appearing with fever</li><li>Confusion or altered mental status</li><li>Difficulty breathing or oxygen dependence</li></ul></div>
+  </div>
+
+  <div class="xcard medlist">
+    <div class="xcard-head" onclick="toggleX(this)"><span>📋</span> Full Med List <span class="chev">▼</span></div>
+    <div class="xcard-body"><div class="med-grid"><div class="med-row"><span class="med-priority first">1st</span><div><strong>Acetaminophen (Tylenol)</strong> — 325–650 mg every 4–6 hrs; max 4,000 mg/day; preferred in asthma; avoid with liver disease/alcohol<div class="med-info">I'm going to recommend acetaminophen 325 mg — this is an antipyretic and analgesic used to reduce fever and relieve minor aches. Take 2 tablets every 4–6 hours while you have a fever. You don't want to take more than 10 regular-strength tablets in a day. You should notice your fever starting to come down in about 30–60 minutes, with the biggest difference around 2 hours. You may notice some stomach upset — if that happens go ahead and take it with a little food. Make sure to avoid alcohol and check any other cold or flu products you're taking since many already contain acetaminophen.
+
+🌿 <strong>Non-drug:</strong> Wear lightweight clothing and remove heavy blankets; keep room temperature around 68°F.
+👶 <strong>Min age:</strong> >2 years OTC (consult HCP for younger; dosing weight-based in children)</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Ibuprofen (Advil/Motrin)</strong> — 200–400 mg every 4–6 hrs; max 1,200 mg/day OTC; take with food; avoid in asthma, renal impairment, GI ulcers<div class="med-info">I'm going to recommend ibuprofen 400 mg — this is an anti-inflammatory analgesic used to reduce fever, inflammation, and pain. Take it every 4–6 hours as needed, no more than 1,200 mg in a day over the counter. Make sure you take it with food or a full glass of water. You should notice it working in about 30–60 minutes. Avoid it if you have asthma, kidney problems, stomach ulcers, or are in your third trimester of pregnancy.
+
+🌿 <strong>Non-drug:</strong> Wear lightweight clothing; keep room around 68°F.
+👶 <strong>Min age:</strong> >6 months</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Naproxen (Aleve)</strong> — 220 mg every 8–12 hrs; longer duration; same NSAID precautions<div class="med-info">Naproxen sodium 220 mg is an alternative NSAID for fever — longer duration than ibuprofen at 8–12 hours, so it's useful if the patient prefers less frequent dosing. Take every 8–12 hours as needed, max 660 mg per day OTC. Take with food. Same precautions as ibuprofen — avoid in asthma, renal impairment, GI ulcers, and third trimester pregnancy.
+
+🌿 <strong>Non-drug:</strong> Wear lightweight clothing; keep room around 68°F.
+👶 <strong>Min age:</strong> >12 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Aspirin</strong> — NEVER in children or teens (Reye's syndrome); limited OTC use for fever</div></div></div></div>
+  </div>
+
+  <div class="xcard nondrug">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🌿</span> Non-Drug Therapy <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="nl2"><li>Stay well hydrated — fever increases fluid losses</li><li>Wear lightweight, breathable clothing — bundling up traps heat</li><li>Remove heavy blankets; use a light sheet only</li><li>Keep room temperature around 68°F</li><li>Lukewarm sponge bath — never cold or ice baths</li><li>Rest — allow your immune system to do its job</li></ul></div>
+  </div>
+
+</div>
+
+<div class="section" id="sec-headache">
+  <div class="sh">
+    <h2>Headache</h2>
+    <p class="desc">Tension-type is most common. Always rule out serious causes first.</p>
+  </div>
+  <div class="meds-row">
+    <span class="ml">Primary Rec:</span>
+    <span class="med-tag hi">Ibuprofen</span><span class="med-tag hi">Acetaminophen</span><span class="med-tag hi">Naproxen (Aleve)</span><span class="med-tag ">Aspirin</span>
+  </div>
+
+  <div class="script-panels">
+
+    <div class="script-panel active" id="headache-s1">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Hi, how can I help you?</div>
+<div class="line"><span class="badge pt">PT</span> I've had a headache that I can't seem to shake.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, before I can provide you with a recommendation I'd like to get some background information about you.</div>
+<div class="line"><span class="badge rph">RPH</span> Can you tell me a bit more about this headache?</div>
+<div class="line"><span class="badge rph">RPH</span> How would you describe it — is it more of a throbbing, a dull pressure, or a squeezing sensation?</div>
+<div class="line"><span class="badge rph">RPH</span> I see, ok — how long have you been having these symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Are the symptoms anywhere in particular — one side, both sides?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you tried anything that's made your symptoms any better or any worse?</div>
+<div class="line"><span class="badge pt">PT</span> No, I haven't tried anything yet.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, that gives us a fresh slate to start.</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any medications regularly?</div>
+<div class="line"><span class="badge rph">RPH</span> Any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC, vitamins, herbals, supplements — anything like that?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have any allergies to any medications — and what happens when you take it?</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, I'll make sure to document that. Would you mind giving me your birthday?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend a product today — it's called <strong>ibuprofen 400 mg</strong>. You'll take <strong>one tablet</strong> every <strong>4–6 hours</strong> with food or water while having symptoms.</div>
+<div class="line"><span class="badge rph">RPH</span> If your symptoms get worse or don't improve after <strong>10 days</strong>, I would reach out to your doctor. Also, avoid using pain relievers more than <strong>10–15 days per month</strong> — this can cause rebound headaches.</div>
+<div class="line"><span class="badge rph">RPH</span> You may notice some stomach upset — if that happens, make sure you're taking it with food or a full glass of water.</div>
+<div class="line"><span class="badge rph">RPH</span> You should notice this medication take effect in around <strong>30–60 minutes</strong>, with the biggest difference around <strong>1–2 hours</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Other non-medical things you can do to ease your symptoms include resting in a <strong>dark, quiet room</strong> with a cold or warm compress, and making sure you're <strong>staying well hydrated</strong> — dehydration is one of the most common headache triggers.</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, can I have you repeat back some of what was said today?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if this were the worst headache of the patient's life, or they had vision changes, weakness, or neurological symptoms, I would send them to the ER immediately.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge pt">PT</span> I'll take ibuprofen 400 mg every 4–6 hours with food. Should work in 30–60 minutes. Rest in a dark room, stay hydrated. See a doctor if not better in 10 days or if I need it more than 15 days a month.</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div></div>
+      </div>
+    </div>
+
+    <div class="script-panel" id="headache-s2">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Where is the pain and how would you describe it — pressure, throbbing, or squeezing?</div>
+<div class="line"><span class="badge rph">RPH</span> How long have you had it, and how severe on a 1–10 scale?</div>
+<div class="line"><span class="badge rph">RPH</span> Is this the worst headache of your life, or similar to ones you've had before?</div>
+<div class="line"><span class="badge rph">RPH</span> Any nausea, vision changes, or sensitivity to light? Anything making it better or worse?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC products or herbal/dietary supplements?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Any medication allergies — and what was the reaction?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm recommending <strong>ibuprofen 400 mg</strong> — an anti-inflammatory analgesic used to relieve headache pain. Take with food or water. Max 1,200 mg/day OTC.</div>
+<div class="line"><span class="badge rph">RPH</span> Relief in about <strong>30–60 minutes</strong>. Side effects: stomach upset — take with food.</div>
+<div class="line"><span class="badge rph">RPH</span> Important: using pain relievers more than <strong>10–15 days/month</strong> causes <strong>medication overuse (rebound) headaches</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> If not improving, see your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Two non-drug measures: first, <strong>rest in a dark, quiet room</strong> with a compress. Second, <strong>stay well hydrated</strong> — dehydration is a major trigger.</div>
+<div class="line"><span class="badge rph">RPH</span> Can I have you repeat back some of what we went over?</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if this were the worst headache of your life or you had neurological symptoms, I would send you to the ER immediately.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge rph">RPH</span> Can you repeat back the key points for me?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect — feel better!</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="xcard referral">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🏥</span> Referral Criteria <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="rl"><li>"Worst headache of my life" or sudden thunderclap onset — emergency</li><li>Vision changes, weakness, numbness, slurred speech</li><li>Fever with stiff neck — possible meningitis</li><li>Following head trauma</li><li>Progressive worsening over days/weeks</li><li>New onset in patient over 50</li><li>Chronic daily headache (15+ days/month) or suspected medication overuse</li></ul></div>
+  </div>
+
+  <div class="xcard medlist">
+    <div class="xcard-head" onclick="toggleX(this)"><span>📋</span> Full Med List <span class="chev">▼</span></div>
+    <div class="xcard-body"><div class="med-grid"><div class="med-row"><span class="med-priority first">1st</span><div><strong>Ibuprofen (Advil/Motrin)</strong> — 400 mg every 4–6 hrs; preferred for tension headache; take with food</div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Acetaminophen (Tylenol)</strong> — 650–1,000 mg every 4–6 hrs; preferred if GI issues or on blood thinners</div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Naproxen Sodium (Aleve)</strong> — 220 mg every 8–12 hrs; longer duration; good for persistent pain<div class="med-info">I'm going to recommend naproxen sodium 220 mg — this is an NSAID used to relieve headache pain and reduce inflammation. Take 1 tablet initially — you can take 2 for the first dose if needed — then 1 tablet every 8–12 hours. No more than 660 mg in a day over the counter. You should notice it working in about 30–60 minutes, and it lasts longer than ibuprofen so it's good for persistent pain. Take it with food to avoid stomach upset.
+
+🌿 <strong>Non-drug:</strong> Rest in a dark quiet room with a cold or warm compress; stay well hydrated.
+👶 <strong>Min age:</strong> >12 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Aspirin</strong> — effective but GI irritating; avoid in children/teens; not first choice<div class="med-info">Aspirin can reduce fever but is not commonly recommended for this purpose OTC due to the risk of Reye's syndrome in children and teenagers — never give to anyone under 18. In adults, 325–650 mg every 4 hours is effective. Take with food to reduce GI irritation. Avoid in patients on blood thinners or with a history of GI bleeds.
+
+🌿 <strong>Non-drug:</strong> Wear lightweight clothing; stay hydrated.
+👶 <strong>Min age:</strong> >18 years (never in children or teens — Reye's syndrome)</div></div></div></div></div>
+  </div>
+
+  <div class="xcard nondrug">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🌿</span> Non-Drug Therapy <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="nl2"><li>Rest in a quiet, dark, cool room</li><li>Apply a cold or warm compress to the forehead or neck</li><li>Stay hydrated — dehydration is one of the most common triggers</li><li>Caffeine in small amounts can enhance analgesic effect — but overuse causes rebound</li><li>Identify and avoid personal triggers: stress, skipped meals, disrupted sleep</li></ul></div>
+  </div>
+
+</div>
+
+<div class="section" id="sec-heartburn">
+  <div class="sh">
+    <h2>Heartburn &amp; Dyspepsia</h2>
+    <p class="desc">Antacid for occasional, H2RA for moderate, PPI for frequent (2+ days/week).</p>
+  </div>
+  <div class="meds-row">
+    <span class="ml">Primary Rec:</span>
+    <span class="med-tag hi">Omeprazole (Prilosec)</span><span class="med-tag hi">Lansoprazole (Prevacid)</span><span class="med-tag hi">Famotidine (Pepcid)</span><span class="med-tag ">Calcium Carbonate (Tums)</span>
+  </div>
+
+  <div class="script-panels">
+
+    <div class="script-panel active" id="heartburn-s1">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Hi, how can I help you?</div>
+<div class="line"><span class="badge pt">PT</span> I keep getting this burning feeling in my chest after I eat.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, before I can provide you with a recommendation I'd like to get some background information about you.</div>
+<div class="line"><span class="badge rph">RPH</span> Can you tell me a bit more about this heartburn?</div>
+<div class="line"><span class="badge rph">RPH</span> Where exactly do you feel it — in your chest, or does it travel up toward your throat?</div>
+<div class="line"><span class="badge rph">RPH</span> I see, ok — how long have you been having these symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you tried anything that's made your symptoms any better or any worse?</div>
+<div class="line"><span class="badge pt">PT</span> No, I haven't tried anything yet.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, that gives us a fresh slate to start.</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any medications regularly?</div>
+<div class="line"><span class="badge rph">RPH</span> Any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC, vitamins, herbals, supplements — anything like that?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have any allergies to any medications — and what happens when you take it?</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, I'll make sure to document that. Would you mind giving me your birthday?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend a product today — it's called <strong>omeprazole (Prilosec) 20 mg</strong>. You'll take <strong>one tablet once daily</strong>, 30–60 minutes before your first meal, for a <strong>14-day course</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> If your symptoms get worse or don't improve after <strong>14 days</strong>, I would reach out to your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Some people notice a mild headache or nausea — these tend to go away on their own as your body adjusts.</div>
+<div class="line"><span class="badge rph">RPH</span> You should notice this medication take effect in around <strong>1–4 days</strong>, with the biggest difference by the end of the 14-day course.</div>
+<div class="line"><span class="badge rph">RPH</span> Other non-medical things you can do to ease your symptoms include <strong>avoiding trigger foods</strong> like spicy foods, citrus, coffee, and alcohol, and making sure you're <strong>not lying down within 2–3 hours of eating</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, can I have you repeat back some of what was said today?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if the patient had difficulty swallowing, vomiting blood, or black tarry stools, I would refer immediately rather than recommend OTC treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge pt">PT</span> I'll take omeprazole 20 mg once daily 30–60 minutes before my first meal for 14 days. Takes 1–4 days to work. Avoid trigger foods and don't lie down after eating. See my doctor if no improvement.</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div></div>
+      </div>
+    </div>
+
+    <div class="script-panel" id="heartburn-s2">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Can you describe the burning — does it travel up toward your throat? Any sour taste?</div>
+<div class="line"><span class="badge rph">RPH</span> How often does this happen — occasionally or several times a week?</div>
+<div class="line"><span class="badge rph">RPH</span> When does it tend to occur — after meals, lying down, at night?</div>
+<div class="line"><span class="badge rph">RPH</span> Any difficulty swallowing? Anything making it better or worse?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any prescription medications — especially NSAIDs?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC products or herbal/dietary supplements?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Any medication allergies — and what was the reaction?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Since this is happening several times a week, I'm recommending <strong>omeprazole (Prilosec) 20 mg</strong> — a PPI used to reduce stomach acid and treat frequent heartburn. Take <strong>30–60 minutes before your first meal</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Takes <strong>1–4 days</strong> for full effect. <strong>14-day course</strong> — don't go beyond without your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> If symptoms don't improve after 14 days or you develop alarm symptoms, see your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Two non-drug measures: first, <strong>avoid trigger foods</strong> — spicy, citrus, coffee, alcohol, fatty meals. Second, <strong>don't lie down within 2–3 hours of eating</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Can I have you repeat back some of what we went over?</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if you had difficulty swallowing, vomiting blood, or black tarry stools, I would refer immediately.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge rph">RPH</span> Can you repeat back the key points for me?</div>
+<div class="line"><span class="badge rph">RPH</span> Excellent — you've got it!</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="xcard referral">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🏥</span> Referral Criteria <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="rl"><li>Difficulty or painful swallowing</li><li>Unintentional weight loss</li><li>Black/tarry stools or vomiting blood — GI bleed, refer immediately</li><li>Symptoms 2+ times/week for weeks despite OTC treatment</li><li>Patient over 55 with long heartburn history — Barrett's esophagus risk</li><li>Chest pain — rule out cardiac cause first</li></ul></div>
+  </div>
+
+  <div class="xcard medlist">
+    <div class="xcard-head" onclick="toggleX(this)"><span>📋</span> Full Med List <span class="chev">▼</span></div>
+    <div class="xcard-body"><div class="med-grid"><div class="med-row"><span class="med-priority first">1st</span><div><strong>Omeprazole (Prilosec)</strong> — PPI; 20 mg once daily 30–60 min before first meal; 14-day course; for frequent heartburn<div class="med-info">I'm going to recommend omeprazole 20 mg — this is a proton pump inhibitor used to reduce stomach acid and treat frequent heartburn. Take one tablet once daily, 30–60 minutes before your first meal. Use it for a 14-day course — don't go beyond 14 days without talking to your doctor. It takes 1–4 days to reach full effect so don't expect immediate relief. Some people notice a mild headache or nausea — these tend to go away on their own as your body adjusts.
+
+🌿 <strong>Non-drug:</strong> Avoid trigger foods; do not lie down within 2–3 hours of eating.
+👶 <strong>Min age:</strong> >18 years OTC</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Lansoprazole (Prevacid)</strong> — PPI; 15 mg once daily; same class/use as omeprazole<div class="med-info">I'm going to recommend lansoprazole 15 mg — this is a proton pump inhibitor used to reduce stomach acid and treat frequent heartburn, same class as omeprazole. Take one tablet once daily, 30–60 minutes before your first meal, for a 14-day course. Takes 1–4 days to reach full effect. Side effects are generally mild — occasional headache or nausea.
+
+🌿 <strong>Non-drug:</strong> Avoid trigger foods; do not lie down within 2–3 hours of eating.
+👶 <strong>Min age:</strong> >18 years OTC</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Famotidine (Pepcid)</strong> — H2 blocker; 10–20 mg; onset ~1 hr; lasts 10–12 hrs; for occasional heartburn<div class="med-info">I'm going to recommend famotidine 10–20 mg — this is an H2 blocker used to reduce stomach acid for occasional or predictable heartburn. Take it once or twice daily, and you can actually take it before a meal you know will trigger symptoms. You should notice it working within about an hour, and it lasts 10–12 hours. It's generally very well tolerated — occasional headache or dizziness is possible.
+
+🌿 <strong>Non-drug:</strong> Avoid trigger foods; do not lie down within 2–3 hours of eating.
+👶 <strong>Min age:</strong> >12 years (some formulations >6 months with HCP guidance)</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Calcium Carbonate (Tums)</strong> — antacid; onset within minutes; duration 1–2 hrs only; for quick occasional relief<div class="med-info">Calcium carbonate — Tums — is an antacid used for quick, occasional heartburn relief. Take 2–4 tablets as needed and chew them thoroughly. Works within minutes but only lasts 1–2 hours, so it's not ideal for frequent heartburn. Max dose varies by product — don't exceed the label. Can cause constipation or gas with overuse. Also provides a source of calcium.
+
+🌿 <strong>Non-drug:</strong> Avoid trigger foods; don't lie down after eating.
+👶 <strong>Min age:</strong> >12 years OTC</div></div></div></div></div>
+  </div>
+
+  <div class="xcard nondrug">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🌿</span> Non-Drug Therapy <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="nl2"><li>Avoid trigger foods: spicy, citrus, tomatoes, coffee, alcohol, fatty foods</li><li>Eat smaller, more frequent meals</li><li>Do not lie down within 2–3 hours after eating</li><li>Elevate head of bed 6–8 inches — use bed risers or wedge pillow</li><li>Maintain healthy weight; avoid tight-fitting clothing</li><li>Quit smoking — relaxes the lower esophageal sphincter</li></ul></div>
+  </div>
+
+</div>
+
+<div class="section" id="sec-insomnia">
+  <div class="sh">
+    <h2>Insomnia</h2>
+    <p class="desc">OTC options for short-term/occasional use only. CBT-I is first-line for chronic insomnia.</p>
+  </div>
+  <div class="meds-row">
+    <span class="ml">Primary Rec:</span>
+    <span class="med-tag hi">Melatonin</span><span class="med-tag hi">Diphenhydramine (ZzzQuil, Unisom)</span>
+  </div>
+
+  <div class="script-panels">
+
+    <div class="script-panel active" id="insomnia-s1">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Hi, how can I help you?</div>
+<div class="line"><span class="badge pt">PT</span> I've been having trouble sleeping lately.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, before I can provide you with a recommendation I'd like to get some background information about you.</div>
+<div class="line"><span class="badge rph">RPH</span> Can you tell me a bit more about this trouble sleeping?</div>
+<div class="line"><span class="badge rph">RPH</span> Is it more difficulty falling asleep, staying asleep, or are you waking up too early?</div>
+<div class="line"><span class="badge rph">RPH</span> I see, ok — how long have you been having these symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you tried anything that's made your symptoms any better or any worse — like caffeine, alcohol, or screen time before bed?</div>
+<div class="line"><span class="badge pt">PT</span> No, I haven't tried anything yet.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, that gives us a fresh slate to start.</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any medications regularly?</div>
+<div class="line"><span class="badge rph">RPH</span> Any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC, vitamins, herbals, supplements — anything like that?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have any allergies to any medications — and what happens when you take it?</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, I'll make sure to document that. Would you mind giving me your birthday?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend a product today — it's called <strong>melatonin</strong>. This is used to help regulate your sleep-wake cycle and reduce the time it takes to fall asleep. You'll take <strong>0.5–3 mg</strong> about <strong>30–60 minutes before bed</strong> while having symptoms — start with the lowest dose, more is not always better.</div>
+<div class="line"><span class="badge rph">RPH</span> If your symptoms get worse or don't improve after <strong>a few weeks</strong>, I would reach out to your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Some people notice mild grogginess the next morning — if that happens, try starting at a lower dose like 0.5 mg.</div>
+<div class="line"><span class="badge rph">RPH</span> You should notice this medication take effect in around <strong>30–60 minutes</strong>, with the biggest difference after taking it consistently each night.</div>
+<div class="line"><span class="badge rph">RPH</span> Other non-medical things you can do to ease your symptoms include keeping a <strong>consistent sleep and wake time every day</strong>, and <strong>avoiding screens at least one hour before bed</strong> in a cool, dark room.</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, can I have you repeat back some of what was said today?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if the patient had symptoms of sleep apnea like snoring or gasping, or if insomnia had lasted more than 3–4 weeks, I would refer to a physician before recommending any sleep aid.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge pt">PT</span> I'll take 0.5–3 mg of melatonin 30–60 minutes before bed, start with the lowest dose. Consistent sleep schedule, no screens before bed, cool dark room. See my doctor if no improvement after a few weeks.</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div></div>
+      </div>
+    </div>
+
+    <div class="script-panel" id="insomnia-s2">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Is the problem falling asleep, staying asleep, or waking too early?</div>
+<div class="line"><span class="badge rph">RPH</span> How long has this been going on? Any contributing factors?</div>
+<div class="line"><span class="badge rph">RPH</span> Any loud snoring or gasping during sleep?</div>
+<div class="line"><span class="badge rph">RPH</span> Anything making it better or worse — caffeine, alcohol, screen time?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC products or herbal/dietary supplements?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions — depression, anxiety, chronic pain?</div>
+<div class="line"><span class="badge rph">RPH</span> Any medication allergies — and what was the reaction?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'd recommend <strong>melatonin 0.5–3 mg</strong>, 30–60 minutes before bed — used to regulate your sleep-wake cycle. Start low — more is not better.</div>
+<div class="line"><span class="badge rph">RPH</span> Side effects minimal. For <strong>short-term occasional use only</strong>. If ongoing more than 3–4 weeks, see your doctor. CBT-I is most effective long-term.</div>
+<div class="line"><span class="badge rph">RPH</span> Two non-drug measures: first, <strong>consistent sleep and wake time every day</strong>. Second, <strong>avoid screens one hour before bed</strong> — cool, dark room.</div>
+<div class="line"><span class="badge rph">RPH</span> Can I have you repeat back some of what we went over?</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if you had symptoms of sleep apnea, I would refer before recommending any sleep aid.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge rph">RPH</span> Can you repeat back the key points for me?</div>
+<div class="line"><span class="badge rph">RPH</span> Great — hope you get some good rest!</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="xcard referral">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🏥</span> Referral Criteria <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="rl"><li>Insomnia lasting more than 3–4 weeks</li><li>Suspected sleep apnea</li><li>Underlying depression, anxiety, or other psychiatric conditions</li><li>Restless legs or periodic limb movements</li><li>Significant daytime impairment (work, driving)</li><li>Elderly patient — refer rather than recommend OTC sedatives</li></ul></div>
+  </div>
+
+  <div class="xcard medlist">
+    <div class="xcard-head" onclick="toggleX(this)"><span>📋</span> Full Med List <span class="chev">▼</span></div>
+    <div class="xcard-body"><div class="med-grid"><div class="med-row"><span class="med-priority first">1st</span><div><strong>Melatonin</strong> — 0.5–3 mg, 30–60 min before bed; safest; regulates sleep-wake cycle; lower doses often more effective<div class="med-info">I'm going to recommend melatonin — this is used to help regulate your sleep-wake cycle and reduce the time it takes to fall asleep. Start with a low dose — 0.5 to 3 mg — about 30–60 minutes before bed. More is not better with melatonin, so start low and only go up if needed. You should notice it taking effect within 30–60 minutes, with the biggest difference after taking it consistently each night. Some people notice mild grogginess the next morning — if that happens try reducing your dose.
+
+🌿 <strong>Non-drug:</strong> Consistent sleep and wake time every day; avoid screens at least 1 hour before bed.
+👶 <strong>Min age:</strong> Not FDA-regulated as a drug; generally avoid in children without HCP guidance</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Diphenhydramine (ZzzQuil, Unisom)</strong> — 25–50 mg at bedtime; tolerance in 2–3 days; morning grogginess; AVOID in elderly, BPH, glaucoma; no alcohol/CNS depressants<div class="med-info">Diphenhydramine — found in ZzzQuil or Unisom SleepTabs — is a sedating antihistamine used for occasional sleeplessness. Take 25–50 mg about 30 minutes before bed. It works but tolerance builds within 2–3 days so it's only appropriate for occasional use, not consecutive nights. You may notice significant grogginess the next morning, dry mouth, and urinary retention. Do not use in elderly patients — it's on the Beers Criteria due to fall risk and cognitive effects. Avoid with alcohol or other CNS depressants.
+
+🌿 <strong>Non-drug:</strong> Consistent sleep schedule; cool dark room with no screens before bed.
+👶 <strong>Min age:</strong> >12 years OTC for sleep</div></div></div></div></div>
+  </div>
+
+  <div class="xcard nondrug">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🌿</span> Non-Drug Therapy <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="nl2"><li>Consistent sleep and wake time every day — including weekends</li><li>Reserve the bed only for sleep — no TV, phones, or work</li><li>Keep bedroom cool, dark, and quiet</li><li>Avoid screens at least 1 hour before bed</li><li>Avoid caffeine after noon, alcohol within 3 hours of bedtime</li><li>Wind down with a relaxing routine: warm bath, light reading, deep breathing</li></ul></div>
+  </div>
+
+</div>
+
+<div class="section" id="sec-msk">
+  <div class="sh">
+    <h2>Musculoskeletal Pain</h2>
+    <p class="desc">Sprains, strains, and minor muscle/joint pain. Topicals reduce systemic risk.</p>
+  </div>
+  <div class="meds-row">
+    <span class="ml">Primary Rec:</span>
+    <span class="med-tag hi">Ibuprofen / Naproxen</span><span class="med-tag hi">Diclofenac Topical (Voltaren)</span><span class="med-tag hi">Methyl Salicylate + Menthol</span><span class="med-tag ">Acetaminophen</span><span class="med-tag ">Capsaicin</span>
+  </div>
+
+  <div class="script-panels">
+
+    <div class="script-panel active" id="msk-s1">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Hi, how can I help you?</div>
+<div class="line"><span class="badge pt">PT</span> I hurt my knee playing basketball — it's really sore and a little swollen.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, before I can provide you with a recommendation I'd like to get some background information about you.</div>
+<div class="line"><span class="badge rph">RPH</span> Can you tell me a bit more about this pain?</div>
+<div class="line"><span class="badge rph">RPH</span> How would you describe it — is it sharp, aching, or throbbing? And any swelling, bruising, or warmth around the area?</div>
+<div class="line"><span class="badge rph">RPH</span> I see, ok — how long have you been having these symptoms?</div>
+<div class="line"><span class="badge rph">RPH</span> Is the pain localized to one spot, or more general soreness?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you tried anything that's made your symptoms any better or any worse?</div>
+<div class="line"><span class="badge pt">PT</span> No, I haven't tried anything yet.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, that gives us a fresh slate to start.</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any medications regularly?</div>
+<div class="line"><span class="badge rph">RPH</span> Any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC, vitamins, herbals, supplements — anything like that?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have any allergies to any medications — and what happens when you take it?</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, I'll make sure to document that. Would you mind giving me your birthday?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend a product today — it's called <strong>ibuprofen 400 mg</strong>. You'll take <strong>one tablet</strong> every <strong>4–6 hours</strong> with food while having symptoms.</div>
+<div class="line"><span class="badge rph">RPH</span> If your symptoms get worse or don't improve after <strong>7–10 days</strong>, I would reach out to your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> You may notice some stomach upset — always take it with food or a full glass of water to help with that.</div>
+<div class="line"><span class="badge rph">RPH</span> You should notice this medication take effect in around <strong>30–60 minutes</strong>, with the biggest difference around <strong>1–2 hours</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Other non-medical things you can do to ease your symptoms include following <strong>RICE — Rest, Ice for 15–20 minutes every 1–2 hours wrapped in cloth, Compression, and Elevation</strong> for the first 48–72 hours, then switching to <strong>heat</strong> after that.</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, can I have you repeat back some of what was said today?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if the patient couldn't bear weight, had a suspected fracture, or had numbness or radiating pain, I would refer for imaging rather than recommend OTC treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge pt">PT</span> I'll take ibuprofen 400 mg every 4–6 hours with food. Works in 30–60 min. RICE for 48–72 hours then switch to heat. See a doctor if not improving in 7–10 days.</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — hopefully you get to feeling better!</div></div>
+      </div>
+    </div>
+
+    <div class="script-panel" id="msk-s2">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Can you describe the pain — sharp, aching, or throbbing? Scale of 1–10?</div>
+<div class="line"><span class="badge rph">RPH</span> How did it happen and when?</div>
+<div class="line"><span class="badge rph">RPH</span> Any swelling, bruising, or warmth? Can you bear weight on it?</div>
+<div class="line"><span class="badge rph">RPH</span> Anything making it better or worse? Have you tried ice or rest?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any prescription medications — especially blood thinners?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC products or herbal/dietary supplements?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions — kidney disease, stomach ulcers, heart disease?</div>
+<div class="line"><span class="badge rph">RPH</span> Any medication allergies — and what was the reaction?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'd recommend <strong>ibuprofen 400 mg every 4–6 hours with food</strong> — an NSAID used to relieve pain and reduce the inflammation causing the swelling.</div>
+<div class="line"><span class="badge rph">RPH</span> Side effects: stomach upset — always take with food.</div>
+<div class="line"><span class="badge rph">RPH</span> If not improving after 7–10 days or you can't bear weight, see your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> Two non-drug measures: first, follow <strong>RICE — Rest, Ice (15–20 min wrapped in cloth), Compression, Elevation</strong> for 48–72 hrs. Second, <strong>switch to heat after 48–72 hours</strong>.</div>
+<div class="line"><span class="badge rph">RPH</span> Can I have you repeat back some of what we went over?</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if you had a suspected fracture, couldn't bear weight, or had numbness/radiating pain, I would refer for imaging rather than OTC treatment.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge rph">RPH</span> Can you repeat back the key points for me?</div>
+<div class="line"><span class="badge rph">RPH</span> Great — hope you recover quickly!</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="xcard referral">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🏥</span> Referral Criteria <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="rl"><li>Unable to bear weight or joint instability</li><li>Suspected fracture — deformity, point tenderness over bone</li><li>Significant warmth/redness in joint — possible septic arthritis or gout</li><li>No improvement after 7–10 days</li><li>Numbness, tingling, weakness, or radiating pain</li><li>Back pain with bowel/bladder dysfunction — spinal emergency</li></ul></div>
+  </div>
+
+  <div class="xcard medlist">
+    <div class="xcard-head" onclick="toggleX(this)"><span>📋</span> Full Med List <span class="chev">▼</span></div>
+    <div class="xcard-body"><div class="med-grid"><div class="med-row"><span class="med-priority first">1st</span><div><strong>Ibuprofen (Advil/Motrin)</strong> — 400 mg every 4–6 hrs with food; addresses pain + inflammation; max 1,200 mg/day OTC</div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Naproxen (Aleve)</strong> — 220 mg every 8–12 hrs; longer duration; same NSAID precautions<div class="med-info">I'm going to recommend naproxen 220 mg — this is an NSAID used to relieve pain and reduce inflammation from sprains and strains. Take it every 8–12 hours with food, no more than 660 mg in a day. You should notice it working in about 30–60 minutes, and it has a longer duration than ibuprofen which is helpful for persistent pain. Avoid it if you have kidney disease, stomach ulcers, or heart conditions.</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Diclofenac Topical 1% Gel (Voltaren)</strong> — apply 4x daily; NSAID with minimal systemic absorption; wash hands after<div class="med-info">I'm going to recommend diclofenac 1% gel — you'll find it as Voltaren. This is a topical NSAID used to relieve localized pain and inflammation with much lower systemic absorption than an oral NSAID. Apply about a cherry-sized amount to the affected area 4 times daily. Make sure to wash your hands after applying. You should notice it working within 30–60 minutes. You may notice mild skin irritation at the site.
+
+🌿 <strong>Non-drug:</strong> RICE — Rest, Ice, Compression, Elevation for first 48–72 hrs; switch to heat after.
+👶 <strong>Min age:</strong> >18 years</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Methyl Salicylate + Menthol (Bengay, Icy Hot)</strong> — topical counter-irritant; apply 3–4x daily; NEVER use with heating pad<div class="med-info">I'm going to recommend a topical product like Bengay or Icy Hot — this is used to provide temporary relief of minor muscle and joint pain through counter-irritation, meaning the cooling and warming sensation it creates helps distract from the pain. Apply a thin layer to the affected area up to 3–4 times daily. You should notice it working within minutes. One important thing — never use a heating pad on top of it, that can cause serious burns.
+
+🌿 <strong>Non-drug:</strong> RICE for first 48–72 hrs; switch to heat after.
+👶 <strong>Min age:</strong> >12 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Acetaminophen</strong> — 500–1,000 mg every 4–6 hrs; use if GI issues or renal concerns; does not reduce inflammation<div class="med-info">Acetaminophen is an alternative for musculoskeletal pain if the patient can't take NSAIDs — such as those with kidney disease, stomach ulcers, or on blood thinners. Take 500–1,000 mg every 4–6 hours as needed, max 4,000 mg per day — or 3,000 mg per day in older adults. It relieves pain but does not reduce inflammation. Works in 30–60 minutes. Avoid in patients with liver disease or heavy alcohol use.
+
+🌿 <strong>Non-drug:</strong> RICE — Rest, Ice, Compression, Elevation; switch to heat after 48–72 hrs.
+👶 <strong>Min age:</strong> >12 years for MSK pain OTC</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Capsaicin cream</strong> — apply 3–4x daily; requires 2–4 weeks consistent use; initial burning is normal<div class="med-info">Capsaicin cream is a topical option derived from chili peppers — it works by depleting substance P, a pain neurotransmitter, from nerve endings. Apply a thin layer to the affected area 3–4 times daily. The key thing to tell the patient is that it causes a burning sensation initially — this is normal and subsides with consistent use over 1–2 weeks. It requires 2–4 weeks of consistent application before significant pain relief is noticed. Wash hands thoroughly after applying and avoid contact with eyes.
+
+🌿 <strong>Non-drug:</strong> Gentle stretching once acute phase resolves; heat therapy after 48–72 hrs.
+👶 <strong>Min age:</strong> >18 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Aspirin</strong> — analgesic/anti-inflammatory; GI irritating; not first choice</div></div></div></div>
+  </div>
+
+  <div class="xcard nondrug">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🌿</span> Non-Drug Therapy <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="nl2"><li>R — Rest: avoid aggravating activities</li><li>I — Ice: 15–20 min every 1–2 hrs for first 48–72 hrs; wrap in cloth, never directly on skin</li><li>C — Compression: elastic bandage to reduce swelling</li><li>E — Elevation: elevate above heart level when possible</li><li>After 48–72 hrs switch to heat to promote healing</li></ul></div>
+  </div>
+
+</div>
+
+<div class="section" id="sec-tobacco">
+  <div class="sh">
+    <h2>Tobacco Cessation</h2>
+    <p class="desc">Combination NRT (patch + gum/lozenge) is more effective than monotherapy.</p>
+  </div>
+  <div class="meds-row">
+    <span class="ml">Primary Rec:</span>
+    <span class="med-tag hi">Nicotine Patch</span><span class="med-tag hi">Nicotine Gum (2 mg / 4 mg)</span><span class="med-tag hi">Nicotine Lozenge</span>
+  </div>
+
+  <div class="script-panels">
+
+    <div class="script-panel active" id="tobacco-s1">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> Hi, how can I help you?</div>
+<div class="line"><span class="badge pt">PT</span> I want to finally quit smoking.</div>
+<div class="line"><span class="badge rph">RPH</span> That's a great decision — I'm really glad you came in. Before I can provide you with a recommendation I'd like to get some background information about you.</div>
+<div class="line"><span class="badge rph">RPH</span> Can you tell me a bit more about your smoking habits?</div>
+<div class="line"><span class="badge rph">RPH</span> How many cigarettes a day would you say, and would you describe the cravings as constant or more triggered by specific situations?</div>
+<div class="line"><span class="badge rph">RPH</span> How long have you been smoking, and have you tried to quit before?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you used any products before to try to cut back — like gum, patches, or anything else?</div>
+<div class="line"><span class="badge pt">PT</span> No, not really.</div>
+<div class="line"><span class="badge rph">RPH</span> Ok, that gives us a fresh slate to start.</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any medications regularly?</div>
+<div class="line"><span class="badge rph">RPH</span> Any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC, vitamins, herbals, supplements — anything like that?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you have any allergies to any medications — and what happens when you take it?</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, I'll make sure to document that. Would you mind giving me your birthday?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm going to recommend a product today — it's called the <strong>nicotine patch 21 mg</strong>. This is a nicotine replacement therapy used to reduce withdrawal symptoms and cravings to help you quit smoking. You'll apply one patch to a clean, dry, hairless area every morning, rotating sites daily.</div>
+<div class="line"><span class="badge rph">RPH</span> Step down every 2 weeks: <strong>21 mg → 14 mg → 7 mg</strong>. Total course is 8–12 weeks. Pair it with <strong>nicotine gum or lozenge 4 mg</strong> for breakthrough cravings — use the chew-and-park technique with no food or drink 15 minutes before.</div>
+<div class="line"><span class="badge rph">RPH</span> <strong>Do not smoke while using the patch</strong> — risk of nicotine toxicity. If you feel nausea, dizziness, or a rapid heart rate, remove the patch and contact your doctor.</div>
+<div class="line"><span class="badge rph">RPH</span> You may notice some skin irritation at the patch site — rotating to a new spot each day should help with that. Some people also experience vivid dreams; if that bothers you, try removing the patch before bed.</div>
+<div class="line"><span class="badge rph">RPH</span> You should notice cravings becoming more manageable within the first few days of consistent use.</div>
+<div class="line"><span class="badge rph">RPH</span> Other non-medical things you can do to help include <strong>removing all cigarettes, lighters, and ashtrays</strong> from your home and car, and using the <strong>4 D's when a craving hits — Delay, Deep breathe, Drink water, Do something else</strong> — cravings peak at 3–5 minutes and pass.</div>
+<div class="line"><span class="badge rph">RPH</span> Alright, can I have you repeat back some of what was said today?</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — I'm proud of you for taking this step!</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if the patient were pregnant, had significant cardiovascular disease, or had failed multiple NRT attempts, I would refer for prescription cessation therapy rather than OTC NRT.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge pt">PT</span> I'll apply the 21 mg patch daily to clean dry skin, rotate sites, and step down every 2 weeks. Use 4 mg gum for cravings. No smoking while on the patch. Remove triggers from home and car. Use the 4 D's for cravings.</div>
+<div class="line"><span class="badge rph">RPH</span> Perfect, sounds like a good start — I'm proud of you for taking this step!</div></div>
+      </div>
+    </div>
+
+    <div class="script-panel" id="tobacco-s2">
+      <div class="script-card">
+        <div class="script-label">📋 Patient Intake</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> How long have you been smoking and how many cigarettes per day?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you smoke your first cigarette within 30 minutes of waking up?</div>
+<div class="line"><span class="badge rph">RPH</span> Have you tried to quit before — what did you use and what got in the way?</div>
+<div class="line"><span class="badge rph">RPH</span> What are your biggest triggers? Anything making it better or worse?</div>
+<div class="line"><span class="badge rph">RPH</span> Do you take any prescription medications?</div>
+<div class="line"><span class="badge rph">RPH</span> Any OTC products or herbal/dietary supplements?</div>
+<div class="line"><span class="badge rph">RPH</span> Any other medical conditions — heart disease, pregnancy, skin conditions?</div>
+<div class="line"><span class="badge rph">RPH</span> Any medication allergies — and what was the reaction?</div></div>
+        <div class="script-label bt">💊 Recommendation &amp; Counseling</div>
+        <div class="script-body"><div class="line"><span class="badge rph">RPH</span> I'm recommending the <strong>nicotine patch 21 mg/day</strong> — NRT used to reduce withdrawal symptoms and cravings. Apply to clean, dry, hairless skin each morning, rotate sites.</div>
+<div class="line"><span class="badge rph">RPH</span> Pair with <strong>nicotine gum or lozenge 4 mg</strong> for breakthrough cravings. Chew-and-park technique. No food/drink 15 min before or during.</div>
+<div class="line"><span class="badge rph">RPH</span> <strong>Step down every 2 weeks:</strong> 21 → 14 → 7 mg. Total course 8–12 weeks.</div>
+<div class="line"><span class="badge rph">RPH</span> <strong>Do not smoke while using the patch</strong> — nicotine toxicity risk.</div>
+<div class="line"><span class="badge rph">RPH</span> Two behavioral measures: first, <strong>remove all cigarettes, lighters, and ashtrays</strong> from home and car. Second, use the <strong>4 D's</strong> when a craving hits — cravings peak at 3–5 min and pass.</div>
+<div class="line"><span class="badge rph">RPH</span> Can I have you repeat back some of what we went over?</div>
+<div class="line"><span class="badge rph">RPH</span> Worth noting — if you were pregnant, had significant CV disease, or failed multiple NRT attempts, I would refer for prescription therapy.<span class="note">Exclusion criteria.</span></div></div>
+        <button class="tb-toggle" onclick="toggleTB(this)">
+          <span>🔁</span> Teach-Back <span class="chev">▼</span>
+        </button>
+        <div class="tb-body"><div class="line"><span class="badge rph">RPH</span> Can you repeat back the key points for me?</div>
+<div class="line"><span class="badge rph">RPH</span> I'm proud of you — good luck!</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="xcard referral">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🏥</span> Referral Criteria <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="rl"><li>Heavy smoker (&ge;20 cigs/day) — consider prescription therapy (varenicline/bupropion)</li><li>Pregnancy — discuss NRT with OB/GYN first</li><li>Significant cardiovascular disease</li><li>Multiple failed OTC NRT attempts</li><li>Significant depression or mental health history</li></ul></div>
+  </div>
+
+  <div class="xcard medlist">
+    <div class="xcard-head" onclick="toggleX(this)"><span>📋</span> Full Med List <span class="chev">▼</span></div>
+    <div class="xcard-body"><div class="med-grid"><div class="med-row"><span class="med-priority first">1st</span><div><strong>Nicotine Patch (NicoDerm CQ)</strong> — 21 mg (&ge;10 cigs/day) &rarr; 14 mg &rarr; 7 mg every 2 weeks; rotate sites; 8–12 week course<div class="med-info">I'm going to recommend the nicotine patch — this is a nicotine replacement therapy used to reduce withdrawal symptoms and cravings to help you quit smoking. Apply one 21 mg patch to a clean, dry, hairless area of skin every morning and rotate sites daily. Step down every 2 weeks — 21 mg to 14 mg to 7 mg — for a total course of 8–12 weeks. You should notice cravings becoming more manageable within the first few days. You may notice some skin irritation at the patch site — rotating daily helps with that. Some people get vivid dreams — if that bothers you, try removing the patch before bed. Most importantly, do not smoke while wearing the patch.
+
+🌿 <strong>Non-drug:</strong> Remove all cigarettes and lighters from home and car; use the 4 D's when a craving hits — Delay, Deep breathe, Drink water, Do something else.
+👶 <strong>Min age:</strong> >18 years OTC</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Nicotine Gum 2 mg / 4 mg</strong> — chew-and-park; 4 mg if first cig within 30 min of waking; no food/drink 15 min before<div class="med-info">Pair the patch with nicotine gum for breakthrough cravings — this is a short-acting NRT used to quickly reduce a craving when it hits. Use 4 mg if you smoke your first cigarette within 30 minutes of waking up, 2 mg if later. Use the chew-and-park technique — chew slowly until you feel a peppery tingle, then park it between your cheek and gum and alternate every few minutes for about 30 minutes. No food or drink 15 minutes before or during use. You may notice hiccups or nausea if you chew too fast — slow down and that should help.
+
+🌿 <strong>Non-drug:</strong> Identify and avoid smoking triggers; call 1-800-QUIT-NOW for free support.
+👶 <strong>Min age:</strong> >18 years OTC</div></div></div><div class="med-row"><span class="med-priority first">1st</span><div><strong>Nicotine Lozenge 2 mg / 4 mg</strong> — dissolve slowly; do not chew; same food restriction; max 20/day<div class="med-info">Alternatively, you can use the nicotine lozenge for breakthrough cravings — same idea as the gum but you let it dissolve slowly in your mouth instead. Do not chew or swallow it. Same dose selection — 4 mg for higher dependence, 2 mg for lower. No food or drink 15 minutes before or during. Takes about 20–30 minutes to dissolve. Max 20 lozenges per day.
+
+🌿 <strong>Non-drug:</strong> Identify and avoid triggers; call 1-800-QUIT-NOW for free support.
+👶 <strong>Min age:</strong> >18 years OTC</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Nicotine Inhaler</strong> — mimics hand-to-mouth ritual; useful for behavioral component<div class="med-info">The nicotine inhaler is a prescription NRT in most states — it mimics the hand-to-mouth ritual of smoking which can be helpful for patients who struggle with the behavioral component of addiction. Each cartridge delivers about 4 mg of nicotine. Puff on it as needed when cravings hit. Works within minutes. May cause mouth or throat irritation.
+
+🌿 <strong>Non-drug:</strong> Remove smoking triggers; use 4 D's for cravings.
+👶 <strong>Min age:</strong> >18 years</div></div></div><div class="med-row"><span class="med-priority alt">Alt</span><div><strong>Nicotine Nasal Spray</strong> — fastest-acting NRT; useful for high-dependence patients<div class="med-info">The nicotine nasal spray is the fastest-acting form of NRT — it delivers nicotine through the nasal mucosa within minutes, making it good for patients with strong, rapid-onset cravings. It requires a prescription. Use 1–2 sprays per nostril when a craving hits, up to 5 times per hour. May cause nasal irritation, sneezing, or watering eyes initially — these usually improve with continued use.
+
+🌿 <strong>Non-drug:</strong> Remove smoking triggers; use 4 D's for cravings.
+👶 <strong>Min age:</strong> >18 years</div></div></div></div></div>
+  </div>
+
+  <div class="xcard nondrug">
+    <div class="xcard-head" onclick="toggleX(this)"><span>🌿</span> Non-Drug Therapy <span class="chev">▼</span></div>
+    <div class="xcard-body"><ul class="nl2"><li>Set a specific quit date within 2 weeks</li><li>Tell family/friends — social support dramatically improves success</li><li>Remove all cigarettes, lighters, and ashtrays from home and car</li><li>4 D's for cravings: Delay, Deep breathe, Drink water, Do something else</li><li>Cravings peak at 3–5 minutes and pass — ride it out</li><li>Avoid alcohol — major relapse trigger</li><li>If you slip, don't give up — most people need 8–10 attempts</li></ul></div>
+  </div>
+
+</div>
+  </main>
+</div>
+
+<script>
+// ── Section switching ──
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.getElementById('btn-' + id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── Script mode (Full / Rubric) ──
+let rubricMode = false;
+function toggleScript() {
+  rubricMode = !rubricMode;
+  document.getElementById('scriptToggle').textContent = rubricMode ? '📖 Full Script' : '📋 Rubric Mode';
+  document.getElementById('scriptToggle').classList.toggle('on', rubricMode);
+  applyScriptMode();
+}
+function applyScriptMode() {
+  document.querySelectorAll('.script-panel').forEach(p => {
+    const isS2 = p.id.endsWith('-s2');
+    p.classList.toggle('active', rubricMode ? isS2 : !isS2);
+  });
+}
+// Init: make sure only s1 panels are active
+applyScriptMode();
+
+// ── Teach-back ──
+function toggleTB(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+// ── Xcard toggle ──
+function toggleX(head) {
+  head.parentElement.classList.toggle('open');
+}
+
+// ── Dark mode ──
+function toggleDark() {
+  const dark = document.body.classList.toggle('dark');
+  document.getElementById('darkToggle').textContent = dark ? '☀️ Light' : '🌙 Dark';
+  localStorage.setItem('otcDark', dark);
+}
+if (localStorage.getItem('otcDark') === 'true') {
+  document.body.classList.add('dark');
+  document.getElementById('darkToggle').textContent = '☀️ Light';
+}
+
+// ── Edit mode ──
+function toggleEdit() {
+  const on = document.body.classList.toggle('edit-mode');
+  document.getElementById('editToggle').textContent = on ? '✅ Done' : '✏️ Edit';
+  document.getElementById('editToggle').classList.toggle('on', on);
+  if (!on) closeAllEdits();
+}
+function closeAllEdits() {
+  document.querySelectorAll('.line.editing').forEach(l => cancelEdit(l));
+}
+document.addEventListener('click', function(e) {
+  if (!document.body.classList.contains('edit-mode')) return;
+  const line = e.target.closest('.line');
+  if (!line) { closeAllEdits(); return; }
+  if (line.classList.contains('editing')) return;
+  closeAllEdits();
+  openEdit(line);
+});
+function openEdit(line) {
+  line.classList.add('editing');
+  const badge = line.querySelector('.badge');
+  const note = line.querySelector('.note');
+  const clone = line.cloneNode(true);
+  clone.querySelectorAll('.badge,.note,.edit-toolbar').forEach(el => el.remove());
+  const currentText = clone.textContent.trim();
+  const noteText = note ? note.textContent : '';
+  const toolbar = document.createElement('div');
+  toolbar.className = 'edit-toolbar';
+  const input = document.createElement('textarea');
+  input.className = 'edit-input';
+  input.value = currentText;
+  input.rows = 2;
+  toolbar.appendChild(input);
+  const btnRow = document.createElement('div');
+  btnRow.className = 'edit-btns';
+  [
+    ['Save','etbtn save', () => saveEdit(line, input.value, noteText)],
+    ['Cancel','etbtn', () => cancelEdit(line)],
+    ['Delete','etbtn danger', () => deleteLine(line)],
+    ['+ RPh below','etbtn add-rph', () => addLine(line,'rph','after')],
+    ['+ PT below','etbtn add-pt', () => addLine(line,'pt','after')],
+    ['+ RPh above','etbtn add-rph', () => addLine(line,'rph','before')],
+    ['+ PT above','etbtn add-pt', () => addLine(line,'pt','before')],
+  ].forEach(([txt,cls,fn]) => {
+    const b = document.createElement('button');
+    b.textContent = txt; b.className = cls;
+    b.addEventListener('click', e => { e.stopPropagation(); fn(); });
+    btnRow.appendChild(b);
+  });
+  toolbar.appendChild(btnRow);
+  line.appendChild(toolbar);
+  input.focus();
+}
+function saveEdit(line, text, noteText) {
+  line.classList.remove('editing');
+  const toolbar = line.querySelector('.edit-toolbar');
+  if (toolbar) toolbar.remove();
+  const badge = line.querySelector('.badge');
+  const badgeHTML = badge ? badge.outerHTML + ' ' : '';
+  const noteHTML = noteText ? `<span class="note">${noteText}</span>` : '';
+  line.innerHTML = badgeHTML + text + noteHTML;
+}
+function cancelEdit(line) {
+  line.classList.remove('editing');
+  const t = line.querySelector('.edit-toolbar');
+  if (t) t.remove();
+}
+function deleteLine(line) {
+  if (confirm('Delete this line?')) line.remove();
+}
+function addLine(ref, role, pos) {
+  const nl = document.createElement('div');
+  nl.className = 'line';
+  nl.innerHTML = `<span class="badge ${role}">${role.toUpperCase()}</span> New line — click to edit`;
+  pos === 'after' ? ref.after(nl) : ref.before(nl);
+  cancelEdit(ref);
+  openEdit(nl);
+}
+
+// ── Search ──
+function doSearch(q) {
+  document.querySelectorAll('mark.hm').forEach(m => { m.outerHTML = m.innerHTML; });
+  if (!q.trim()) return;
+  const re = new RegExp(`(${q.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  document.querySelectorAll('.line,.rl li,.nl2 li,.med-row').forEach(el => {
+    if (el.textContent.toLowerCase().includes(q.toLowerCase())) {
+      el.innerHTML = el.innerHTML.replace(re, '<mark class="hm">$1</mark>');
+      const xb = el.closest('.xcard-body');
+      if (xb) xb.parentElement.classList.add('open');
+      const tb = el.closest('.tb-body');
+      if (tb) { tb.classList.add('open'); tb.previousElementSibling.classList.add('open'); }
+    }
+  });
+}
+</script>
+</body>
+</html>
